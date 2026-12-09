@@ -172,7 +172,8 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
 .experience-switch { display: flex; gap: 28px; margin-bottom: 16px; border-bottom: 1px solid var(--color-rule); }
 .experience-switch button { padding: 12px 0 18px; border: 0; border-bottom: 2px solid transparent; background: transparent; font-size: var(--text-control); color: var(--color-muted); }
 .experience-switch button.is-selected { border-bottom-color: var(--color-ink); color: var(--color-ink); font-weight: 700; }
-.experience-item { border-bottom: 1px solid var(--color-rule); }
+.experience-item { position: relative; isolation: isolate; border-bottom: 1px solid var(--color-rule); }
+.experience-item.is-open::before { content: ''; position: absolute; inset: 8px -16px; z-index: -1; background: var(--color-blush); border-radius: var(--radius-medium); }
 .experience-item h3 { font-family: var(--font-body); letter-spacing: normal; }
 .experience-toggle { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; justify-content: space-between; text-align: left; gap: 20px; padding: 24px 0; width: 100%; background: transparent; border: 0; }
 .experience-toggle > span { min-width: 0; }

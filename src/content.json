@@ -1,0 +1,79 @@
+{
+  "name": "Ali Domingo",
+  "email": "msalidomingo@gmail.com",
+  "phone": "+63 976 512 7652",
+  "linkedin": "https://www.linkedin.com/in/alizamaedomingo/",
+  "education": {
+    "school": "University of the Philippines Diliman",
+    "degree": "Bachelor of Science in Business Administration",
+    "dates": "2022–2026",
+    "gwa": "1.6064"
+  },
+  "experience": [
+    {"id":"upaa","organization":"UP Alumni Association","role":"Intern","dates":"Apr – Jul 2026","description":"Coordinated administrative operations for 5 events and created 30+ job postings for the UP JPO Facebook page, supporting efficient event execution and expanding access to career opportunities."},
+    {"id":"meaningful","organization":"Meaningful Travels Greenland","role":"Digital Marketing Intern","dates":"Dec 2025 – Feb 2026","description":"Executed 2 event marketing campaigns and produced 7 social media content pieces across 3 platforms, supporting campaign delivery, digital engagement, and performance tracking."},
+    {"id":"ryval","organization":"RYVAL","role":"Project Management Intern","dates":"Jul – Oct 2025","description":"Automated streamer outreach using Google Sheets Apps Script, reducing task completion time by 97.8%, while producing 5+ campaign videos and 15+ documentation reports to improve engagement and operations."},
+    {"id":"kumu","organization":"Kumu","role":"Human Resources Intern","dates":"Dec 2024 – May 2025","description":"Screened 300+ resumes and developed HR templates and reports for 30+ staff, accelerating recruitment by 20% and streamlining employee relations and administrative workflows."}
+  ],
+  "leadership": [
+    {"id":"ubc","organization":"UP Business Administration Council","role":"University Business Camp Creatives Officer","dates":"Jul – Aug 2025","description":"Managed event branding, visual content, and social media materials, implementing cohesive creative and communication strategies to strengthen event visibility and engagement."},
+    {"id":"capture","organization":"UP Career Assistance Program","role":"Team Leader for CAPture","dates":"Aug – Oct 2024","description":"Directed a 40-member team for a flagship event with 190+ attendees, increasing partner organizations by 180% to 28 and achieving a 4.67/5.00 attendee satisfaction rating."},
+    {"id":"vfc","organization":"UP Volunteers for Children","role":"Finance Officer","dates":"Mar 2023 – Jun 2024","description":"Co-led an income-generating initiative generating approximately PHP 5,000 while tracking 30+ transactions through weekly cash-flow logs and financial records."}
+  ],
+  "tools":["Canva","CapCut","Notion","Trello","Google Workspace","Microsoft Office","Facebook","Instagram","TikTok"],
+  "skills":["Poster design","Social media content","Video editing","Social media management","Content planning","Data entry & record management","AI tools"],
+  "strengths":["Attention to detail","Multitasking","Creativity","Adaptability","Tech savvy","Organization"],
+  "projects": [
+    {
+      "id":"paburrito","title":"PaBurrito","subtitle":"A little taste of home, reimagined.","category":"Branding & social media","filters":["branding","social"],"theme":"paburrito",
+      "intro":"Familiar Filipino comfort food, made into something you can take with you. PaBurrito is a student-led entrepreneurship project that turns the flavors of home into portable, handheld meals.",
+      "role":"Marketing & creative collaterals","context":"Student entrepreneurship project","contribution":"As one of the students managing the project, I worked on marketing and creative collaterals: product modelling, social media posts, logo ideation, and the business plan magazine.",
+      "note":"From the first logo ideas to the social posts, the work brings the product’s familiar Filipino flavors into a lively, approachable visual identity.",
+      "images":[
+        {"src":"paburrito-mark","alt":"Green PaBurrito identity with a burrito-shaped P","caption":"PaBurrito logo ideation"},
+        {"src":"paburrito-red","alt":"PaBurrito P logo on a red background","caption":"Exploring the identity in red"},
+        {"src":"paburrito-yellow","alt":"PaBurrito P logo on a yellow background","caption":"Exploring the identity in yellow"},
+        {"src":"paburrito-launch","alt":"PaBurrito pre-order campaign showing the food and product names","caption":"Pre-order campaign"},
+        {"src":"paburrito-combo","alt":"PaBurrito food photography and combo promotion","caption":"Product modelling & social content"},
+        {"src":"paburrito-dip","alt":"PaBurrito Dip It Your Way social post","caption":"Social media post"},
+        {"src":"paburrito-up","alt":"PaBurrito See You at UPTC campaign post","caption":"Event promotion"},
+        {"src":"paburrito-together","alt":"Friends holding PaBurrito meals in an outdoor social post","caption":"PaBurrito ng Bayan"},
+        {"src":"paburrito-brand-story","alt":"PaBurrito brand personality and manifesto page","caption":"Brand personality"}
+      ]
+    },
+    {
+      "id":"advocacy","title":"Stories that stand for something","subtitle":"Giving meaningful messages a visual voice.","category":"Social media & advocacy","filters":["social"],"theme":"advocacy",
+      "intro":"Publication materials for UP Career Assistance Program and UP Volunteers for Children, connecting social content with the causes behind it.",
+      "role":"Visual design, research & captions","context":"Student organization campaigns","contribution":"For UP CAP, I developed visual layouts and informative captions based on independent research, supporting events and advocacy campaigns. For UP VFC, I conceptualized visual content for an income-generating project, including supplier research, a campaign theme, product posts, and captions that connected advocacy and fundraising.",
+      "note":"The collection brings together distinct campaigns. Each piece retains the visual language of the organization and the message it was made to share.",
+      "images":[
+        {"src":"human-rights","alt":"International Human Rights Day poster showing hands supporting a globe","caption":"UP CAP · International Human Rights Day"},
+        {"src":"human-rights-info","alt":"Human Rights is for everyone informative publication material","caption":"UP CAP · Human rights explainer"},
+        {"src":"childrens-month","alt":"Children’s Month 2023 poster about the rights to health, nourishment and shelter","caption":"Children’s Month · Advocacy publication"},
+        {"src":"childrens-rights","alt":"Illustrated educational post about the right to life","caption":"Children’s rights · Educational publication"}
+      ]
+    },
+    {
+      "id":"kumu-creatives","title":"A little more connection at work","subtitle":"Making internal moments feel like an occasion.","category":"Internal communications","filters":["internal"],"theme":"kumu",
+      "intro":"Internal engagement materials created for Kumu, from a movie-guessing game to Bingo Night collaterals.",
+      "role":"Concept, design & copywriting","context":"Kumu internal engagement","contribution":"I handled concept, design, and copywriting for internal engagement materials, including an employee recognition template, an interactive “Guess the Filipino Movie” game, and Bingo Night collaterals. The work was designed to match the organization’s internal goals and cultural events.",
+      "note":"A playful visual approach for familiar workplace rituals: a shared game, a friendly challenge, and a reason to join in.",
+      "images":[
+        {"src":"kumu-movie","alt":"Guess the Filipino Movie game title slide designed for Kumu","caption":"Guess the Filipino Movie · Game introduction"},
+        {"src":"kumu-movie-round","alt":"Kumu movie guessing game round screen","caption":"Guess the Filipino Movie · Round screen"},
+        {"src":"kumu-bingo","alt":"Bright blue Kumu Bingo Night poster","caption":"Bingo Night · Event invitation"},
+        {"src":"kumu-bingo-patterns","alt":"Kumu Bingo Night pattern guide","caption":"Bingo Night · Pattern guide"}
+      ]
+    },
+    {
+      "id":"cap-events","title":"Big ideas for shared moments","subtitle":"Playful visuals with a purpose.","category":"Event & campaign creatives","filters":["internal"],"theme":"cap",
+      "intro":"Event publication materials and form headers for UP Career Assistance Program: a book drive and a celebratory general assembly.",
+      "role":"Concept development & visual design","context":"UP Career Assistance Program","contribution":"For the Young Focus Book Drive, I created child-friendly visuals and a Google Form header reflecting the goal of collecting books for scholars. For CAP’s 3rd General Assembly, I developed the “Three MusCAPteers” concept to bring the Barbie theme and CAP branding together, including publication materials and an RSVP form header.",
+      "note":"Two different occasions, each with its own tone: welcoming and child-friendly for the book drive, playful and celebratory for the assembly.",
+      "images":[
+        {"src":"cap-muscapteers","alt":"Pink Barbie and the Three MusCAPteers general assembly creative","caption":"Three MusCAPteers · General assembly"},
+        {"src":"cap-bookdrive","alt":"Young Focus Book Drive form header with books and soft clouds","caption":"Young Focus Book Drive · Form header"}
+      ]
+    }
+  ]
+}

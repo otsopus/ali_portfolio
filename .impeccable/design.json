@@ -1,0 +1,488 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T13:24:36.959Z",
+  "title": "Design System: Ali Domingo",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Burgundy Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0942 0.0)",
+          "oklch(25% 0.0942 0.0)",
+          "oklch(35% 0.0942 0.0)",
+          "oklch(45% 0.0942 0.0)",
+          "oklch(55% 0.0942 0.0)",
+          "oklch(68% 0.0942 0.0)",
+          "oklch(82% 0.0942 0.0)",
+          "oklch(95% 0.0942 0.0)"
+        ]
+      },
+      "ink-deep": {
+        "role": "primary",
+        "displayName": "Deep Burgundy",
+        "tonalRamp": [
+          "oklch(15% 0.0788 359.4)",
+          "oklch(25% 0.0788 359.4)",
+          "oklch(35% 0.0788 359.4)",
+          "oklch(45% 0.0788 359.4)",
+          "oklch(55% 0.0788 359.4)",
+          "oklch(68% 0.0788 359.4)",
+          "oklch(82% 0.0788 359.4)",
+          "oklch(95% 0.0788 359.4)"
+        ]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Warm Body",
+        "tonalRamp": [
+          "oklch(15% 0.0379 356.2)",
+          "oklch(25% 0.0379 356.2)",
+          "oklch(35% 0.0379 356.2)",
+          "oklch(45% 0.0379 356.2)",
+          "oklch(55% 0.0379 356.2)",
+          "oklch(68% 0.0379 356.2)",
+          "oklch(82% 0.0379 356.2)",
+          "oklch(95% 0.0379 356.2)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Mauve",
+        "tonalRamp": [
+          "oklch(15% 0.0367 353.5)",
+          "oklch(25% 0.0367 353.5)",
+          "oklch(35% 0.0367 353.5)",
+          "oklch(45% 0.0367 353.5)",
+          "oklch(55% 0.0367 353.5)",
+          "oklch(68% 0.0367 353.5)",
+          "oklch(82% 0.0367 353.5)",
+          "oklch(95% 0.0367 353.5)"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Warm Page",
+        "tonalRamp": [
+          "oklch(15% 0.0067 53.4)",
+          "oklch(25% 0.0067 53.4)",
+          "oklch(35% 0.0067 53.4)",
+          "oklch(45% 0.0067 53.4)",
+          "oklch(55% 0.0067 53.4)",
+          "oklch(68% 0.0067 53.4)",
+          "oklch(82% 0.0067 53.4)",
+          "oklch(95% 0.0067 53.4)"
+        ]
+      },
+      "blush": {
+        "role": "secondary",
+        "displayName": "Soft Blush",
+        "tonalRamp": [
+          "oklch(15% 0.0154 7.5)",
+          "oklch(25% 0.0154 7.5)",
+          "oklch(35% 0.0154 7.5)",
+          "oklch(45% 0.0154 7.5)",
+          "oklch(55% 0.0154 7.5)",
+          "oklch(68% 0.0154 7.5)",
+          "oklch(82% 0.0154 7.5)",
+          "oklch(95% 0.0154 7.5)"
+        ]
+      },
+      "rose": {
+        "role": "secondary",
+        "displayName": "Dusty Rose",
+        "tonalRamp": [
+          "oklch(15% 0.0434 1.7)",
+          "oklch(25% 0.0434 1.7)",
+          "oklch(35% 0.0434 1.7)",
+          "oklch(45% 0.0434 1.7)",
+          "oklch(55% 0.0434 1.7)",
+          "oklch(68% 0.0434 1.7)",
+          "oklch(82% 0.0434 1.7)",
+          "oklch(95% 0.0434 1.7)"
+        ]
+      },
+      "lavender": {
+        "role": "secondary",
+        "displayName": "Soft Lavender",
+        "tonalRamp": [
+          "oklch(15% 0.0202 308.2)",
+          "oklch(25% 0.0202 308.2)",
+          "oklch(35% 0.0202 308.2)",
+          "oklch(45% 0.0202 308.2)",
+          "oklch(55% 0.0202 308.2)",
+          "oklch(68% 0.0202 308.2)",
+          "oklch(82% 0.0202 308.2)",
+          "oklch(95% 0.0202 308.2)"
+        ]
+      },
+      "butter": {
+        "role": "secondary",
+        "displayName": "Butter Note",
+        "tonalRamp": [
+          "oklch(15% 0.0796 96.0)",
+          "oklch(25% 0.0796 96.0)",
+          "oklch(35% 0.0796 96.0)",
+          "oklch(45% 0.0796 96.0)",
+          "oklch(55% 0.0796 96.0)",
+          "oklch(68% 0.0796 96.0)",
+          "oklch(82% 0.0796 96.0)",
+          "oklch(95% 0.0796 96.0)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Pale Burgundy Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0243 354.4)",
+          "oklch(25% 0.0243 354.4)",
+          "oklch(35% 0.0243 354.4)",
+          "oklch(45% 0.0243 354.4)",
+          "oklch(55% 0.0243 354.4)",
+          "oklch(68% 0.0243 354.4)",
+          "oklch(82% 0.0243 354.4)",
+          "oklch(95% 0.0243 354.4)"
+        ]
+      },
+      "print-paper": {
+        "role": "neutral",
+        "displayName": "Print Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0051 67.8)",
+          "oklch(25% 0.0051 67.8)",
+          "oklch(35% 0.0051 67.8)",
+          "oklch(45% 0.0051 67.8)",
+          "oklch(55% 0.0051 67.8)",
+          "oklch(68% 0.0051 67.8)",
+          "oklch(82% 0.0051 67.8)",
+          "oklch(95% 0.0051 67.8)"
+        ]
+      },
+      "light-body": {
+        "role": "neutral",
+        "displayName": "Light Rose Copy",
+        "tonalRamp": [
+          "oklch(15% 0.0275 354.6)",
+          "oklch(25% 0.0275 354.6)",
+          "oklch(35% 0.0275 354.6)",
+          "oklch(45% 0.0275 354.6)",
+          "oklch(55% 0.0275 354.6)",
+          "oklch(68% 0.0275 354.6)",
+          "oklch(82% 0.0275 354.6)",
+          "oklch(95% 0.0275 354.6)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Rose Focus",
+        "tonalRamp": [
+          "oklch(15% 0.1448 3.7)",
+          "oklch(25% 0.1448 3.7)",
+          "oklch(35% 0.1448 3.7)",
+          "oklch(45% 0.1448 3.7)",
+          "oklch(55% 0.1448 3.7)",
+          "oklch(68% 0.1448 3.7)",
+          "oklch(82% 0.1448 3.7)",
+          "oklch(95% 0.1448 3.7)"
+        ]
+      },
+      "paburrito": {
+        "role": "tertiary",
+        "displayName": "PaBurrito Yellow",
+        "tonalRamp": [
+          "oklch(15% 0.1403 82.0)",
+          "oklch(25% 0.1403 82.0)",
+          "oklch(35% 0.1403 82.0)",
+          "oklch(45% 0.1403 82.0)",
+          "oklch(55% 0.1403 82.0)",
+          "oklch(68% 0.1403 82.0)",
+          "oklch(82% 0.1403 82.0)",
+          "oklch(95% 0.1403 82.0)"
+        ]
+      },
+      "advocacy": {
+        "role": "tertiary",
+        "displayName": "Advocacy Sage",
+        "tonalRamp": [
+          "oklch(15% 0.0314 127.1)",
+          "oklch(25% 0.0314 127.1)",
+          "oklch(35% 0.0314 127.1)",
+          "oklch(45% 0.0314 127.1)",
+          "oklch(55% 0.0314 127.1)",
+          "oklch(68% 0.0314 127.1)",
+          "oklch(82% 0.0314 127.1)",
+          "oklch(95% 0.0314 127.1)"
+        ]
+      },
+      "kumu": {
+        "role": "tertiary",
+        "displayName": "Kumu Blue",
+        "tonalRamp": [
+          "oklch(15% 0.0389 228.6)",
+          "oklch(25% 0.0389 228.6)",
+          "oklch(35% 0.0389 228.6)",
+          "oklch(45% 0.0389 228.6)",
+          "oklch(55% 0.0389 228.6)",
+          "oklch(68% 0.0389 228.6)",
+          "oklch(82% 0.0389 228.6)",
+          "oklch(95% 0.0389 228.6)"
+        ]
+      },
+      "cap": {
+        "role": "tertiary",
+        "displayName": "CAP Pink",
+        "tonalRamp": [
+          "oklch(15% 0.0595 348.0)",
+          "oklch(25% 0.0595 348.0)",
+          "oklch(35% 0.0595 348.0)",
+          "oklch(45% 0.0595 348.0)",
+          "oklch(55% 0.0595 348.0)",
+          "oklch(68% 0.0595 348.0)",
+          "oklch(82% 0.0595 348.0)",
+          "oklch(95% 0.0595 348.0)"
+        ]
+      },
+      "portrait-ground": {
+        "role": "secondary",
+        "displayName": "Portrait Lavender",
+        "tonalRamp": [
+          "oklch(15% 0.0353 318.5)",
+          "oklch(25% 0.0353 318.5)",
+          "oklch(35% 0.0353 318.5)",
+          "oklch(45% 0.0353 318.5)",
+          "oklch(55% 0.0353 318.5)",
+          "oklch(68% 0.0353 318.5)",
+          "oklch(82% 0.0353 318.5)",
+          "oklch(95% 0.0353 318.5)"
+        ]
+      },
+      "dark-rule": {
+        "role": "neutral",
+        "displayName": "Dark-Surface Mauve Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0663 356.8)",
+          "oklch(25% 0.0663 356.8)",
+          "oklch(35% 0.0663 356.8)",
+          "oklch(45% 0.0663 356.8)",
+          "oklch(55% 0.0663 356.8)",
+          "oklch(68% 0.0663 356.8)",
+          "oklch(82% 0.0663 356.8)",
+          "oklch(95% 0.0663 356.8)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Large name and page titles, with local hero and project variants."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project collection titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Inherited copy with smaller descriptive variants."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Primary and outline action labels."
+      },
+      "serif-accent": {
+        "displayName": "Italic Serif Accent",
+        "purpose": "Expressive heading accents, notes, portrait captions, and wordmark; italic face in implementation."
+      }
+    },
+    "shadows": [
+      {
+        "name": "print",
+        "value": "0 12px 28px -12px rgb(75 25 44 / 26%)",
+        "purpose": "Portrait, artwork prints, personal note, and project image layers."
+      },
+      {
+        "name": "floating-navigation",
+        "value": "0 7px 24px -15px rgb(75 25 44 / 30%)",
+        "purpose": "Fixed floating header."
+      },
+      {
+        "name": "mobile-menu",
+        "value": "0 12px 24px -14px rgb(75 25 44 / 30%)",
+        "purpose": "Expanded mobile navigation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Shared settling and movement easing."
+      },
+      {
+        "name": "print-settle",
+        "value": "1100ms",
+        "purpose": "Portrait settling animation."
+      },
+      {
+        "name": "scrapbook-spread",
+        "value": "650ms",
+        "purpose": "Artwork print movement and rotation."
+      },
+      {
+        "name": "preview-image",
+        "value": "700ms",
+        "purpose": "Project artwork movement."
+      },
+      {
+        "name": "button-movement",
+        "value": "240ms",
+        "purpose": "Primary action lift."
+      },
+      {
+        "name": "color-state",
+        "value": "180ms",
+        "purpose": "Action and open-indicator color changes."
+      },
+      {
+        "name": "disclosure-rotation",
+        "value": "220ms",
+        "purpose": "Experience plus rotation."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "wide-min",
+        "value": "1440px"
+      },
+      {
+        "name": "compact-max",
+        "value": "1100px"
+      },
+      {
+        "name": "tablet-max",
+        "value": "800px"
+      },
+      {
+        "name": "mobile-max",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Labeled action with the shared keyboard focus treatment.",
+      "html": "<a class=\"ds-primary\" href=\"#work\">Explore my work<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 18 18 6M6 6h12v12\"/></svg></a>",
+      "css": ".ds-primary{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:54px;padding:14px 23px;border-radius:var(--radius-small,8px);font-size:14px;font-weight:650;line-height:1.65;font-family:var(--font-body,'Manrope Variable',sans-serif);text-decoration:none;transition:background-color 180ms,color 180ms,transform 240ms var(--ease-out,cubic-bezier(.16,1,.3,1));background:var(--color-ink, #65263d);color:var(--color-page, #fffaf7);}.ds-primary:hover{background:var(--color-ink-deep,#4b192c);transform:translateY(-2px);}.ds-primary svg{width:24px;height:24px;flex:0 0 auto;}.ds-primary:focus-visible{outline:3px solid #b34668;outline-offset:5px;}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none;}}@media(max-width:600px){.ds-primary{min-height:50px;padding-inline:18px;gap:18px;font-size:12px;}}"
+    },
+    {
+      "name": "Outline action",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Labeled action with the shared keyboard focus treatment.",
+      "html": "<a class=\"ds-outline\" href=\"/ali-domingo-resume.pdf\">Download résumé<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5\"/></svg></a>",
+      "css": ".ds-outline{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:24px;min-height:54px;padding:14px 23px;border-radius:var(--radius-small,8px);font-size:14px;font-weight:650;line-height:1.65;font-family:var(--font-body,'Manrope Variable',sans-serif);text-decoration:none;transition:background-color 180ms,color 180ms,transform 240ms var(--ease-out,cubic-bezier(.16,1,.3,1));background:transparent;border:1px solid var(--color-ink, #65263d);color:var(--color-ink, #65263d);}.ds-outline:hover{background:var(--color-ink, #65263d);color:var(--color-page, #fffaf7);}.ds-outline svg{width:24px;height:24px;flex:0 0 auto;}.ds-outline:focus-visible{outline:3px solid #b34668;outline-offset:5px;}@media(prefers-reduced-motion:reduce){.ds-outline{transition:none;}}@media(max-width:800px){.ds-outline{padding-inline:14px;gap:12px;font-size:12px;}}@media(max-width:600px){.ds-outline{min-height:50px;padding-inline:18px;}}"
+    },
+    {
+      "name": "Floating navigation",
+      "kind": "nav",
+      "refersTo": "floating-navigation",
+      "description": "Expanded desktop navigation with section links, active marker, and contact action. The application supplies its React-controlled mobile menu.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Portfolio navigation\"><a class=\"ds-wordmark\" href=\"#top\">ali.</a><a class=\"ds-nav-link ds-current\" href=\"#work\" aria-current=\"location\">My work</a><a class=\"ds-nav-link\" href=\"#about\">About me</a><a class=\"ds-nav-link\" href=\"#experience\">Experience</a><a class=\"ds-nav-contact\" href=\"#contact\">Let’s talk <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 18 18 6M6 6h12v12\"/></svg></a></nav>",
+      "css": ".ds-nav{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:30px;background:var(--color-lavender,#e8e1ef);color:var(--color-ink, #65263d);border-radius:var(--radius-medium,14px);padding:10px 12px 10px 26px;min-height:70px;box-shadow:0 7px 24px -15px rgb(75 25 44 / 30%);font-family:var(--font-body,'Manrope Variable',sans-serif);}.ds-nav a{color:inherit;text-decoration:none;}.ds-wordmark{font-family:var(--font-serif,'Bodoni Moda Variable',Georgia,serif);font-weight:600;font-style:italic;font-size:37px;line-height:1;letter-spacing:-.035em;}.ds-nav-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:5px 8px;font-size:13px;font-weight:600;white-space:nowrap;}.ds-nav-link:before{content:'';width:5px;height:5px;background:currentColor;rotate:45deg;scale:0;transition:scale 180ms var(--ease-out,cubic-bezier(.16,1,.3,1));}.ds-nav-link:hover:before,.ds-current:before{scale:1;}.ds-nav .ds-nav-contact{box-sizing:border-box;display:flex;align-items:center;gap:20px;padding:11px 19px;border-radius:var(--radius-small,8px);background:var(--color-ink, #65263d);color:var(--color-page, #fffaf7);font-size:13px;font-weight:600;min-height:46px;}.ds-nav-contact:hover{background:var(--color-ink-deep,#4b192c);}.ds-nav-contact svg{width:18px;height:18px;}.ds-nav a:focus-visible{outline:3px solid #b34668;outline-offset:5px;}@media(prefers-reduced-motion:reduce){.ds-nav-link:before{transition:none;}}"
+    },
+    {
+      "name": "Category filter",
+      "kind": "chip",
+      "refersTo": "filter",
+      "description": "Pressed state is exposed with aria-pressed; filtering is provided by the application.",
+      "html": "<button type=\"button\" class=\"ds-filter\" aria-pressed=\"false\">All work</button>",
+      "css": ".ds-filter{box-sizing:border-box;font-family:var(--font-body,'Manrope Variable',sans-serif);font-size:12px;line-height:1.65;border:0;background:transparent;color:var(--color-body, #614750);padding:10px 16px;min-height:44px;border-radius:30px;cursor:pointer;}.ds-filter:hover{background:var(--color-blush, #f5e7e9);}.ds-filter:focus-visible{outline:3px solid #b34668;outline-offset:5px;}@media(max-width:800px){.ds-filter{padding-inline:12px;font-size:11px;}}@media(max-width:600px){.ds-filter{padding-inline:10px;font-size:10px;min-height:42px;}}"
+    },
+    {
+      "name": "Selected category filter",
+      "kind": "chip",
+      "refersTo": "filter-selected",
+      "description": "Pressed state is exposed with aria-pressed; filtering is provided by the application.",
+      "html": "<button type=\"button\" class=\"ds-filter-selected\" aria-pressed=\"true\">All work</button>",
+      "css": ".ds-filter-selected{box-sizing:border-box;font-family:var(--font-body,'Manrope Variable',sans-serif);font-size:12px;line-height:1.65;border:0;background:var(--color-ink, #65263d);color:var(--color-page, #fffaf7);padding:10px 16px;min-height:44px;border-radius:30px;cursor:pointer;}.ds-filter-selected:focus-visible{outline:3px solid #b34668;outline-offset:5px;}@media(max-width:800px){.ds-filter-selected{padding-inline:12px;font-size:11px;}}@media(max-width:600px){.ds-filter-selected{padding-inline:10px;font-size:10px;min-height:42px;}}"
+    },
+    {
+      "name": "Tool tag",
+      "kind": "chip",
+      "refersTo": "tool-tag",
+      "description": "Noninteractive tool label on blush paper.",
+      "html": "<span class=\"ds-tool-tag\">Canva</span>",
+      "css": ".ds-tool-tag{display:inline-block;font-family:var(--font-body,'Manrope Variable',sans-serif);font-size:12px;line-height:1.65;padding:6px 13px;background:var(--color-blush, #f5e7e9);color:var(--color-ink, #65263d);border-radius:6px;}"
+    },
+    {
+      "name": "Experience disclosure",
+      "kind": "custom",
+      "refersTo": "experience-toggle",
+      "description": "Native details translates the application’s button-controlled row into a self-contained interactive preview.",
+      "html": "<details class=\"ds-experience\"><summary class=\"ds-experience-toggle\"><span><span class=\"ds-company\">UP Alumni Association</span><span class=\"ds-role\">Intern</span></span><span class=\"ds-meta\">Apr – Jul 2026<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" aria-hidden=\"true\"><path d=\"M12 5v14M5 12h14\"/></svg></span></summary><p class=\"ds-description\">Coordinated administrative operations for 5 events and created 30+ job postings for the UP JPO Facebook page, supporting efficient event execution and expanding access to career opportunities.</p></details>",
+      "css": ".ds-experience{color:var(--color-ink, #65263d);font-family:var(--font-body,'Manrope Variable',sans-serif);border-bottom:1px solid var(--color-rule,#dbc7ce);}.ds-experience-toggle{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:20px;padding:24px 0;width:100%;background:transparent;border:0;cursor:pointer;list-style:none;}.ds-experience-toggle::-webkit-details-marker{display:none;}.ds-company{display:block;font-family:var(--font-display,'Bricolage Grotesque Variable',sans-serif);font-size:20px;line-height:1.2;letter-spacing:-.02em;font-weight:600;}.ds-role{display:block;font-size:12px;line-height:1.5;font-weight:450;color:var(--color-body, #614750);margin-top:8px;}.ds-meta{display:flex;align-items:center;gap:15px;font-size:11px;color:var(--color-muted, #795f69);font-weight:450;font-variant-numeric:tabular-nums;}.ds-meta svg{width:16px;height:16px;transition:rotate 220ms var(--ease-out,cubic-bezier(.16,1,.3,1));}.ds-experience[open] .ds-meta svg{rotate:45deg;}.ds-description{font-size:13px;color:var(--color-body, #614750);line-height:1.85;padding-bottom:25px;max-width:68ch;margin:0;}.ds-experience-toggle:focus-visible{outline:3px solid #b34668;outline-offset:5px;}@media(prefers-reduced-motion:reduce){.ds-meta svg{transition:none;}}"
+    },
+    {
+      "name": "Project collection card",
+      "kind": "card",
+      "refersTo": "project-preview",
+      "description": "Shows the collection ground and caption without substituting artwork. Production cards contain original local images.",
+      "html": "<a class=\"ds-project\" href=\"#project/paburrito\"><div class=\"ds-preview\"><span class=\"ds-open\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6 18 18 6M6 6h12v12\"/></svg></span></div><div class=\"ds-caption\"><h3 class=\"ds-project-title\">PaBurrito</h3><span class=\"ds-category\">Branding & social media</span><p class=\"ds-subtitle\">A little taste of home, reimagined.</p></div></a>",
+      "css": ".ds-project{display:block;text-decoration:none;color:var(--color-ink, #65263d);font-family:var(--font-body,'Manrope Variable',sans-serif);}.ds-preview{aspect-ratio:1.31;position:relative;overflow:hidden;border-radius:var(--radius-medium,14px);background:#f5be4f;}.ds-open{box-sizing:border-box;position:absolute;top:14px;right:14px;width:40px;height:40px;display:grid;place-items:center;background:var(--color-page, #fffaf7);border-radius:50%;transition:background 180ms,color 180ms;}.ds-open svg{width:20px;height:20px;}.ds-project:hover .ds-open,.ds-project:focus-visible .ds-open{background:var(--color-ink, #65263d);color:var(--color-page, #fffaf7);}.ds-caption{margin-top:21px;}.ds-project-title{margin:0;font-family:var(--font-display,'Bricolage Grotesque Variable',sans-serif);font-size:clamp(1.35rem,2vw,1.75rem);font-weight:600;line-height:1.2;letter-spacing:-.035em;}.ds-category{display:block;font-size:11px;margin-top:8px;color:var(--color-muted, #795f69);}.ds-project:focus-visible{outline:3px solid #b34668;outline-offset:5px;}@media(prefers-reduced-motion:reduce){.ds-open{transition:none;}}.ds-subtitle{margin:8px 0 0;font-size:13px;color:var(--color-body,#614750);}"
+    },
+    {
+      "name": "Scrapbook note",
+      "kind": "custom",
+      "refersTo": "scrapbook-note",
+      "description": "Warm paper note with a soft print shadow and italic serif voice.",
+      "html": "<div class=\"ds-note\"><span>A little<br>strategy.<br>A lot of<br>heart.</span><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 2 2.7 6.6L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-3.4Z\"/></svg></div>",
+      "css": ".ds-note{box-sizing:border-box;position:relative;width:210px;padding:20px;background:var(--color-butter,#f5e6a9);color:var(--color-ink, #65263d);rotate:-7deg;box-shadow:var(--shadow-print,0 12px 28px -12px rgb(75 25 44 / 26%));}.ds-note span{font-family:var(--font-serif,'Bodoni Moda Variable',Georgia,serif);font-style:italic;font-size:22px;line-height:1.2;}.ds-note svg{position:absolute;right:10px;bottom:10px;width:16px;height:16px;}@media(max-width:1100px){.ds-note{width:190px;padding:16px;}.ds-note span{font-size:19px;}}@media(max-width:600px){.ds-note{width:176px;}.ds-note span{font-size:18px;}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Playful Digital Scrapbook",
+    "overview": "The portfolio pairs bold burgundy typography with blush paper, a personal portrait, and authentic creative work. Tilted prints, italic notes, and a floating lavender navigation give the interface the feeling of a carefully assembled scrapbook. Its professional content remains easy to read and browse.\n\nLarge headings and spacious sections establish hierarchy; compact controls and small captions keep the artwork prominent. The palette supports Ali's own work without recoloring it. This records the implemented React interface in `src/App.jsx`, `src/styles.css`, and `src/fonts.css`; product facts and asset provenance remain in their existing sources.\n\nThe established North Star and descriptive color names are retained for this refresh. Values are extracted from the current source; the saved desktop and mobile captures in `.impeccable/review` provide visual context, not a new browser verification. Named frontmatter entries describe implemented values; only the custom properties actually declared in `src/styles.css` are available as live CSS variables. Sidecar tonal ramps are generated preview aids, not additional production colors.\n\n**Key Characteristics:",
+    "keyCharacteristics": [
+      "Burgundy type on warm paper and soft pink surfaces.",
+      "Bold grotesque headings with expressive italic serif accents.",
+      "Layered real artwork, portrait prints, and gently tilted notes.",
+      "Floating navigation, staggered project collections, and clear disclosure controls.",
+      "Responsive composition and reduced-motion support."
+    ],
+    "rules": [
+      {
+        "name": "The Artwork Color Rule",
+        "body": "Preserve original artwork colors; place each collection on its implemented supporting ground.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Use Bricolage Grotesque for structural headings and Bodoni Moda italic for their expressive accents; keep explanatory copy in Manrope.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Depth Rule",
+        "body": "Reserve the print shadow and tilted layering for scrapbook media; keep informational content separated by spacing, tone, and fine rules.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** preserve original artwork colors and aspect ratios in project galleries.",
+      "**Do** use burgundy, soft pink paper, and lavender navigation as the interface's recurring palette.",
+      "**Do** pair bold grotesque headings with italic serif accents and readable Manrope descriptions.",
+      "**Do** give hover effects equivalent keyboard focus treatment and honor reduced-motion preferences.",
+      "**Do** stack the content and remove project staggering at the implemented mobile breakpoint."
+    ],
+    "donts": [
+      "**Don't** replace Ali's authentic artwork or portrait with generic imagery.",
+      "**Don't** use print shadows on every informational row or content region.",
+      "**Don't** use the project collection colors as arbitrary replacements for selected-control colors.",
+      "**Don't** conceal action labels or selection state behind decorative movement."
+    ]
+  }
+}

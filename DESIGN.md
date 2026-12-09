@@ -1,0 +1,280 @@
+---
+name: Ali Domingo
+description: A playful digital scrapbook for a business mind and creative heart.
+colors:
+  ink: "#65263d"
+  ink-deep: "#4b192c"
+  body: "#614750"
+  muted: "#795f69"
+  page: "#fffaf7"
+  blush: "#f5e7e9"
+  rose: "#edc8d1"
+  lavender: "#e8e1ef"
+  butter: "#f5e6a9"
+  rule: "#dbc7ce"
+  print-paper: "#fffcf9"
+  portrait-ground: "#d7c6dc"
+  light-body: "#ecd5dd"
+  dark-rule: "#9e6d7e"
+  focus: "#b34668"
+  paburrito: "#f5be4f"
+  advocacy: "#d6e0ca"
+  kumu: "#bddceb"
+  cap: "#f0c2d8"
+typography:
+  display:
+    fontFamily: "'Bricolage Grotesque Variable', sans-serif"
+    fontSize: "clamp(3.5rem, 6.7vw, 6rem)"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-.035em"
+  headline:
+    fontFamily: "'Bricolage Grotesque Variable', sans-serif"
+    fontSize: "clamp(2.6rem, 4.3vw, 4rem)"
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: "-.035em"
+  title:
+    fontFamily: "'Bricolage Grotesque Variable', sans-serif"
+    fontSize: "clamp(1.35rem, 2vw, 1.75rem)"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "-.035em"
+  body:
+    fontFamily: "'Manrope Variable', sans-serif"
+    fontSize: "16px"
+    lineHeight: 1.65
+  label:
+    fontFamily: "'Manrope Variable', sans-serif"
+    fontSize: "14px"
+    fontWeight: 650
+    lineHeight: 1.65
+  serif-accent:
+    fontFamily: "'Bodoni Moda Variable', Georgia, serif"
+    fontWeight: 500
+rounded:
+  small: "8px"
+  medium: "14px"
+  tag: "6px"
+  filter: "30px"
+  circle: "50%"
+spacing:
+  8: "8px"
+  10: "10px"
+  12: "12px"
+  14: "14px"
+  16: "16px"
+  18: "18px"
+  20: "20px"
+  24: "24px"
+  25: "25px"
+  30: "30px"
+  35: "35px"
+  40: "40px"
+  section: "104px"
+  section-tablet: "76px"
+  section-mobile: "64px"
+components:
+  button-primary:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.page}"
+    typography: "{typography.label}"
+    rounded: "{rounded.small}"
+    padding: "14px 23px"
+  button-primary-hover:
+    backgroundColor: "{colors.ink-deep}"
+  button-outline:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.small}"
+    padding: "14px 23px"
+  button-outline-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.page}"
+  floating-navigation:
+    backgroundColor: "{colors.lavender}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.medium}"
+    padding: "10px 12px 10px 26px"
+  filter:
+    backgroundColor: "transparent"
+    textColor: "{colors.body}"
+    rounded: "{rounded.filter}"
+    padding: "10px 16px"
+  filter-selected:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.page}"
+    rounded: "{rounded.filter}"
+    padding: "10px 16px"
+  tool-tag:
+    backgroundColor: "{colors.blush}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.tag}"
+    padding: "6px 13px"
+  project-preview:
+    rounded: "{rounded.medium}"
+  experience-toggle:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    padding: "24px 0"
+    width: "100%"
+  scrapbook-note:
+    backgroundColor: "{colors.butter}"
+    textColor: "{colors.ink}"
+    padding: "20px"
+    width: "210px"
+---
+
+# Design System: Ali Domingo
+
+## Overview
+
+**Creative North Star: "Playful Digital Scrapbook"**
+
+The portfolio pairs bold burgundy typography with blush paper, a personal portrait, and authentic creative work. Tilted prints, italic notes, and a floating lavender navigation give the interface the feeling of a carefully assembled scrapbook. Its professional content remains easy to read and browse.
+
+Large headings and spacious sections establish hierarchy; compact controls and small captions keep the artwork prominent. The palette supports Ali's own work without recoloring it. This records the implemented React interface in `src/App.jsx`, `src/styles.css`, and `src/fonts.css`; product facts and asset provenance remain in their existing sources.
+
+The established North Star and descriptive color names are retained for this refresh. Values are extracted from the current source; the saved desktop and mobile captures in `.impeccable/review` provide visual context, not a new browser verification. Named frontmatter entries describe implemented values; only the custom properties actually declared in `src/styles.css` are available as live CSS variables. Sidecar tonal ramps are generated preview aids, not additional production colors.
+
+**Key Characteristics:**
+
+- Burgundy type on warm paper and soft pink surfaces.
+- Bold grotesque headings with expressive italic serif accents.
+- Layered real artwork, portrait prints, and gently tilted notes.
+- Floating navigation, staggered project collections, and clear disclosure controls.
+- Responsive composition and reduced-motion support.
+
+## Colors
+
+The palette combines warm burgundy with soft paper colors; artwork retains its original color character. The frontmatter is the normative color inventory.
+
+### Primary
+
+- **Burgundy Ink** (`ink`): headings, navigation text, selected controls, primary actions, and the dark About surface.
+- **Deep Burgundy** (`ink-deep`): hover fill for primary and navigation contact actions.
+- **Rose Focus** (`focus`): the visible keyboard focus outline.
+
+### Secondary
+
+- **Soft Blush** (`blush`): introductory paper, gallery frames, tool tags, and light text on the About surface.
+- **Dusty Rose** (`rose`): the contact section's full-width surface.
+- **Soft Lavender** (`lavender`): floating navigation and its mobile menu.
+- **Portrait Lavender** (`portrait-ground`): the photo ground behind the graduation portrait; distinct from navigation lavender.
+- **Butter Note** (`butter`): the personal scrapbook note.
+
+### Tertiary
+
+- **PaBurrito Yellow**, **Advocacy Sage**, **Kumu Blue**, and **CAP Pink** (`paburrito`, `advocacy`, `kumu`, `cap`): collection-specific artwork preview grounds. These identify the existing collections rather than interchangeable UI states.
+
+### Neutral
+
+- **Warm Page** (`page`): the overall canvas and reversed primary-action text.
+- **Print Paper** (`print-paper`): the portrait and artwork print borders.
+- **Warm Body** (`body`): descriptive copy and secondary links.
+- **Muted Mauve** (`muted`): dates, captions, and supporting metadata.
+- **Pale Burgundy Rule** (`rule`): separators in the résumé and project context.
+- **Light Rose Copy** (`light-body`): supporting paragraphs on the dark About surface.
+- **Dark-Surface Mauve Rule** (`dark-rule`): separators between the personal initial-and-word rows on the dark About surface.
+
+**The Artwork Color Rule.** Preserve original artwork colors; place each collection on its implemented supporting ground.
+
+## Typography
+
+**Display Font:** Bricolage Grotesque Variable, with sans-serif fallback.
+
+**Body Font:** Manrope Variable, with sans-serif fallback.
+
+**Accent Font:** Bodoni Moda Variable, with Georgia and serif fallbacks. Its italic face supplies the expressive accents, notes, captions, and wordmark. Fonts are self-hosted with `font-display: swap`.
+
+### Hierarchy
+
+- **Display:** the frontmatter's display role is the base h1 treatment. The introductory name tightens its first line to `.98`; its serif surname is `1.05em` with `1.1` line-height. Project titles use `clamp(3rem, 6vw, 5.5rem)`.
+- **Headline:** section headings use the headline role, with local responsive sizes for the résumé and contact sections.
+- **Title:** project collection titles use the title role. Experience organizations use display type at `20px`, weight `600`, `1.2` line-height, and `-.02em` tracking.
+- **Body:** the inherited body role supplies the base. Long descriptive paragraphs commonly use `13–15px` and `1.8–1.85` line-height; the introduction is constrained to `45ch`, About copy to `48ch`, and experience descriptions to `68ch`.
+- **Label:** action text uses the label role. Navigation uses `13px` at weight `600`; filters use `12px`. Small dates and captions remain subordinate to titles.
+
+**The Two Voices Rule.** Use Bricolage Grotesque for structural headings and Bodoni Moda italic for their expressive accents; keep explanatory copy in Manrope.
+
+## Layout
+
+The main content container is `min(1192px, calc(100% - 112px))`, centered. Section padding is the frontmatter's `section` spacing. The floating header is capped at `1100px`, positioned `24px` from the top, and remains above the page. Desktop anchor scrolling reserves `130px` for it.
+
+The introduction uses two equal columns. Selected work uses two columns with `44px` row and `35px` column gaps; even cards begin `65px` lower. About uses `1.15fr 1fr` with a `100px` gap. The résumé uses `.85fr 1.55fr` with a `90px` gap. Project stories and galleries use two columns, while context uses three.
+
+At `1100px` and below, outer gutters become `40px` and major gaps tighten. At `800px`, gutters become `24px`, section padding becomes `76px`, and the introduction stacks; the project grid remains two columns and its stagger reduces to `45px`. At `600px`, gutters become `20px`, section padding becomes `64px`, navigation collapses into a toggled menu, and work, About, résumé, skills, project context, stories, and galleries use one column. Staggering is removed from project cards. Mobile anchor scrolling reserves `104px`. These maximum-width rules are inclusive and cascade in that order.
+
+The scrapbook retains a bounded, positioned composition as it shrinks: desktop height is `510px`, compact height at `1100px` and below is `470px`, tablet height at `800px` and below is `480px`, and mobile height is `400px` with a `350px` preferred width. The note narrows from `210px` to `190px` at the compact breakpoint and `176px` on mobile, where its padding is `16px`. Wide screens at `1440px` and above increase the hero's top padding to `160px` and column gap to `50px`.
+
+## Elevation & Depth
+
+Depth comes from soft print shadows, layered artwork, slight rotations, and changes in paper color. Informational sections and résumé rows stay flat. The header has a restrained floating shadow; no hard offset shadow is part of the system.
+
+### Shadow Vocabulary
+
+- **Print:** `0 12px 28px -12px rgb(75 25 44 / 26%)`, shared by the portrait, artwork prints, note, and project preview images.
+- **Floating navigation:** `0 7px 24px -15px rgb(75 25 44 / 30%)`.
+- **Mobile menu:** `0 12px 24px -14px rgb(75 25 44 / 30%)`.
+
+Print settling uses `1100ms`; scrapbook spreading uses `650ms`, project image movement uses `700ms`, and primary action movement uses `240ms`. The shared easing is `cubic-bezier(.16, 1, .3, 1)`. Color transitions generally use `180ms`; disclosure icons rotate over `220ms`. Reduced-motion preferences remove animation and transitions and reset scrapbook spread translation and project hover translation. Static print rotations remain. The implementation still applies some immediate state transforms, including the primary-action lift and keyboard-focused project image transform; do not describe reduced motion as removing every transform.
+
+**The Paper Depth Rule.** Reserve the print shadow and tilted layering for scrapbook media; keep informational content separated by spacing, tone, and fine rules.
+
+## Shapes
+
+Controls use the small radius, while navigation, collection previews, and gallery frames use the medium radius. Tool tags use the tag radius; category filters use the filter radius. The preview's open indicator is circular. These rounded UI surfaces sit alongside square-cornered print paper and notes.
+
+The artwork preview clips its layers within a rounded frame. Actual gallery artwork uses `object-fit: contain`, preserving its proportions. Thin separators organize experience and context without enclosing every item in a card. The portrait and prints rotate independently; inline SVG arrows, stars, copy, download, plus, menu, and close icons use a consistent stroked vocabulary.
+
+## Components
+
+### Buttons
+
+Primary actions pair Burgundy Ink with Warm Page text, using the small radius and frontmatter padding. The minimum height is `54px`, with a `24px` icon gap. Hover deepens the fill and raises the action `2px`. Outline actions add a `1px` Burgundy Ink border; hover fills them with Burgundy Ink and reverses their text. Text links use a `44px` minimum height and underline on hover.
+
+All links and buttons receive a `3px` Rose Focus outline offset by `5px` when keyboard focused. Mobile hero and résumé actions use `50px` minimum heights. The skip link appears on focus and moves focus to the content without changing the current project hash. Project headings receive programmatic focus on navigation and explicitly suppress their own outline; this exception does not apply to interactive controls. No input or form component is implemented.
+
+### Filters and tags
+
+Category filters are button pills with `44px` minimum height; their selected state reverses ink and page colors. Unselected hover adds a blush ground. Selection is represented with `aria-pressed` and collection count feedback is live. At mobile width, filters use `42px` minimum height and smaller labels. Tool tags are noninteractive blush labels using the tag radius and frontmatter padding.
+
+### Navigation
+
+The lavender floating header contains an italic wordmark, section links, and a burgundy contact action. Section links use a small rotated-square marker on hover and for the current section. Active state follows reading position and reports `aria-current`; project pages retain Work as current. At mobile width, a `44px` menu button controls a vertical lavender menu with `aria-expanded` and `aria-controls`. Escape and navigation-link activation close that menu. The header moves from `24px` top offset to `18px` at tablet width and `14px` on mobile; its mobile minimum height is `62px`.
+
+### Project collections and gallery
+
+Each collection is one linked card containing a colored artwork preview, title, category, descriptive line, and arrow. Cards have no enclosing border or independent card shadow. Hover and keyboard focus raise preview images by `6px`, rotate them `-2deg`, and reverse the circular open indicator. Preview media is presentational because the card itself carries the title and action.
+
+Project galleries use blush rounded frames with `30px` padding, changing to `18px` on mobile. Original images remain contained and can open individually. A final unpaired gallery item spans the desktop grid with a `650px` cap. Project pages provide a return link and a next-collection link.
+
+### Experience disclosure
+
+Two category buttons select work experience or leadership; only the selected category has the ink underline, ink text, and bold weight. Their selection is exposed with `aria-pressed`. Each résumé row is a full-width transparent disclosure button, pairing organization and role with dates and a plus icon. Rows use fine bottom rules and frontmatter padding. Expansion rotates the plus `45deg`, reveals descriptive copy, and exposes `aria-expanded` / `aria-controls`. At most one row is open, and it can be collapsed. Changing category opens its first entry. The sidecar uses native `details`/`summary` for a standalone preview; the application uses React-controlled buttons.
+
+### Scrapbook prints and note
+
+The portrait sits on Print Paper over Portrait Lavender. Two real artwork prints flank it with captions and independent rotations; the Butter Note overlaps in front. Hover or focus within the scrapbook spreads its artwork links. Each artwork print links to its corresponding project collection. Preserve this relationship between decoration, real work, and useful navigation.
+
+### Contact actions
+
+The rose contact surface combines a large invitation, primary email action, linked email address, copy button, and LinkedIn and phone links. The copy button has a `44px` square target and visible `role="status"` feedback for success or failure, cleared after `5000ms`. Contact remains a set of direct actions; the implementation has no form.
+
+## Do's and Don'ts
+
+### Do:
+
+- **Do** preserve original artwork colors and aspect ratios in project galleries.
+- **Do** use burgundy, soft pink paper, and lavender navigation as the interface's recurring palette.
+- **Do** pair bold grotesque headings with italic serif accents and readable Manrope descriptions.
+- **Do** give hover effects equivalent keyboard focus treatment and honor reduced-motion preferences.
+- **Do** stack the content and remove project staggering at the implemented mobile breakpoint.
+
+### Don't:
+
+- **Don't** replace Ali's authentic artwork or portrait with generic imagery.
+- **Don't** use print shadows on every informational row or content region.
+- **Don't** use the project collection colors as arbitrary replacements for selected-control colors.
+- **Don't** conceal action labels or selection state behind decorative movement.

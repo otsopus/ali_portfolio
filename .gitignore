@@ -1,0 +1,9 @@
+node_modules/
+dist/
+tmp/
+.impeccable/engine-cache/
+.impeccable/review/
+.impeccable/live/
+.impeccable/mocks/
+.impeccable/config.local.json
+*.local

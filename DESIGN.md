@@ -43,6 +43,7 @@ typography:
   body:
     fontFamily: "'Manrope Variable', sans-serif"
     fontSize: "1rem"
+    fontWeight: 500
     lineHeight: 1.75
   label:
     fontFamily: "'Manrope Variable', sans-serif"
@@ -193,7 +194,7 @@ The palette combines warm burgundy with soft paper colors; artwork retains its o
 - **Display:** the frontmatter's display role is the base h1 treatment. The introductory name tightens its first line to `.98`; its serif surname is `1.05em` with `1.1` line-height. Project titles use `clamp(3rem, 6vw, 5.5rem)`.
 - **Headline:** section headings use the headline role, with local responsive sizes for the résumé and contact sections.
 - **Title:** project collection titles use the title role. Experience organizations use display type at `1.375rem`, weight `600`, `1.3` line-height, and `-.02em` tracking; compact views use `1.125rem` and mobile uses `1.25rem`. Project-story subheads use `1.75rem` (`1.5rem` on mobile).
-- **Body:** the inherited body role supplies the base. Reading copy uses `--text-body: 1rem` (16px at default settings), with `1.75` line-height. Introductory, About, and contact copy use `--text-lead: clamp(1.0625rem, 1.2vw, 1.125rem)` (17–18px). The introduction is constrained to `50ch` (up to `58ch` on tablet), About copy to `48ch`, experience descriptions to `68ch`, and project-story paragraphs to `65ch`. About copy has weight `450` and `.005em` tracking on the dark surface.
+- **Body:** the inherited body role supplies the base. Reading copy uses `--text-body: 1rem` (16px at default settings), with `1.75` line-height. Introductory, About, and contact copy use `--text-lead: clamp(1.0625rem, 1.2vw, 1.125rem)` (17–18px). The introduction is constrained to `50ch` (up to `58ch` on tablet), About copy to `48ch`, experience descriptions to `68ch`, and project-story paragraphs to `65ch`. Reading copy inherits `--weight-reading: 500` across descriptions, project captions, metadata, and footer details. About copy uses the same weight with `.005em` tracking on the dark surface. Headings and actions retain their stronger weights.
 - **Label:** action text uses the label role. Navigation and actions use `--text-control: .9375rem` (15px), with navigation weight `600` and action weight `650`. Filters, dates, artwork captions, and footer details use `--text-meta: .875rem` (14px). These roles retain their size at every breakpoint; wrap or stack the layout instead of shrinking text.
 
 **The Two Voices Rule.** Use Bricolage Grotesque for structural headings and Bodoni Moda italic for their expressive accents; keep explanatory copy in Manrope.
@@ -258,13 +259,13 @@ Two category buttons select work experience or leadership; only the selected cat
 
 ### Creative toolkit
 
-The toolkit is a named section at `#toolkit` within the résumé. Soft Blush owns its full surface, with Burgundy Ink text and an inset Lavender tools area, matching the introduction and the site’s pink paper palette. It uses the existing medium radius, 48px desktop padding, 32px tablet padding, and 28px by 20px mobile padding. A large Bricolage heading with a Bodoni italic accent and the existing star motif brings it up to the prominence of the other major sections.
+The toolkit is a named section at `#toolkit` within the résumé. Its soft blush surface supports a restrained burgundy heading, an italic Bodoni accent, and a small star. The heading uses `clamp(2rem, 3vw, 2.75rem)`, with a 32–40px mobile range. Padding is 36px on desktop, 32px on tablet, and 28px by 20px on mobile. The tools sit directly on the section background; lavender is confined to compact 40px icon badges.
 
-“What I do” presents the seven source skills as a vertical list: one capability per row, diamond markers, fine burgundy separators, and 19px display text (18px on mobile). Keep the factual labels in `content.skills`; do not replace them with proficiency levels or added claims. “What I work with” presents all nine source tools in a three-column icon-and-name grid, changing to two columns at 700px. Tools use 15px semibold labels and locally authored, decorative SVG glyphs in warm-paper badges; they require no external service or icon font. These are visual identifiers, not interactive controls or a claim to official brand artwork. The section stacks at 800px. The original strengths sentence remains beneath both columns in 16px body copy. Burgundy on Blush has 9.2:1 contrast; Burgundy on Lavender has 8.7:1 contrast (rounded).
+“What I do” keeps the seven source skills in a vertical list, using 16px medium-weight Manrope (500), matching the tool names, small diamond markers, and pale separators. “What I work with” retains all nine source tools with 24px local SVG icons and 15px medium-weight names, arranged in three columns on desktop and two on mobile. Section subheads use 20px Bricolage. The two main columns stack at 800px. Preserve the factual labels and the original strengths sentence; do not add proficiency levels or claims. Burgundy on blush has 9.2:1 contrast, body copy on blush has 6.9:1, and burgundy on lavender has 8.7:1 (rounded).
 
 ### Scrapbook prints and note
 
-The portrait sits on Print Paper over Portrait Lavender. Two real artwork prints flank it with captions and independent rotations; the Butter Note overlaps in front. Hover or focus within the scrapbook spreads its artwork links. Each artwork print links to its corresponding project collection. Preserve this relationship between decoration, real work, and useful navigation.
+The portrait sits on Print Paper over Portrait Lavender. Two real artwork prints flank it with captions and independent rotations; the Butter Note overlaps in front. Hover or focus within the scrapbook spreads its artwork links. Each artwork print links to its corresponding project collection. The portrait caption is centered in a dedicated white-paper band, at 25px on desktop and 20px on mobile with 1.4 line-height. The right-hand artwork print sits 130px above the collage bottom and the note sits 120px above it, keeping both clear of the caption in resting and spread states. At 360px and below the note uses 156px width and 12px padding to avoid covering the adjacent artwork caption. Preserve this relationship between decoration, real work, and useful navigation.
 
 ### Contact actions
 

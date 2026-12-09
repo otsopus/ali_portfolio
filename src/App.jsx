@@ -19,6 +19,33 @@ function Icon({ name = 'arrow', className = '', ...props }) {
   return <svg className={`icon ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>{paths[name]}</svg>;
 }
 
+function ToolIcon({ tool }) {
+  // Local, decorative glyphs; the visible names provide the accessible labels.
+  const glyphs = {
+    Canva: <><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.4-3.4 1.7 1.7 0 0 1 1.2-2.9H17A4 4 0 0 0 21 11a9 9 0 0 0-9-8Z" /><circle cx="7.5" cy="10" r=".7" /><circle cx="11" cy="7" r=".7" /><circle cx="15.5" cy="8.5" r=".7" /></>,
+    CapCut: <><path d="m5 4 14 16M5 20 19 4" /><circle cx="5" cy="7" r="3" /><circle cx="5" cy="17" r="3" /></>,
+    Notion: <><rect x="5" y="3" width="15" height="18" rx="2" /><path d="M5 7H3m2 5H3m2 5H3M9 16V8l7 8V8" /></>,
+    Trello: <><rect x="3" y="3" width="18" height="18" rx="3" /><rect x="7" y="7" width="3" height="10" rx=".5" /><rect x="14" y="7" width="3" height="6" rx=".5" /></>,
+    'Google Workspace': <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /></>,
+    'Microsoft Office': <><path d="m14 3 6 3v12l-6 3V3Zm0 2L4 7v10l10 2M8 9v6m3-7v8" /></>,
+    Facebook: <path d="M14 21v-8h3l.5-4H14V7c0-1 .5-1.5 1.5-1.5H18V2h-3c-3 0-5 2-5 5v2H7v4h3v8" />,
+    Instagram: <><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".5" /></>,
+    TikTok: <><path d="M14 3v13a4 4 0 1 1-4-4M14 3c0 4 3 6 6 6V6c-2 0-3-1-3-3h-3Z" /></>,
+  };
+  return <svg className="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{glyphs[tool]}</svg>;
+}
+
+function CreativeToolkit() {
+  return <section className="skills-section" id="toolkit" aria-labelledby="toolkit-title">
+    <div className="toolkit-heading"><h3 id="toolkit-title">My creative <em>toolkit.</em></h3><Icon name="star" /></div>
+    <div className="skills-columns">
+      <div className="skills-capabilities"><h4>What I do</h4><ul className="skill-list">{content.skills.map(skill => <li key={skill}>{skill}</li>)}</ul></div>
+      <div className="tool-panel"><h4>What I work with</h4><ul className="tool-list">{content.tools.map(tool => <li key={tool}><span className="tool-symbol"><ToolIcon tool={tool} /></span><span>{tool}</span></li>)}</ul></div>
+    </div>
+    <p className="strengths">A detail-loving, adaptable, organized creative who’s always up for learning something new.</p>
+  </section>;
+}
+
 function Header({ active, isProject }) {
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
@@ -100,7 +127,7 @@ function Experience() {
         <div className="experience-list">{content[type].map(item => <article className={`experience-item ${openId === item.id ? 'is-open' : ''}`} key={item.id}><h3><button className="experience-toggle" aria-expanded={openId === item.id} aria-controls={`experience-${item.id}`} onClick={() => setOpenId(openId === item.id ? null : item.id)}><span><span className="experience-company">{item.organization}</span><span className="experience-role">{item.role}</span></span><span className="experience-meta"><span>{item.dates}</span><Icon name="plus" /></span></button></h3><div className="experience-description" id={`experience-${item.id}`} hidden={openId !== item.id}><p>{item.description}</p></div></article>)}</div>
       </div>
     </div>
-    <div className="skills-section"><h3>My creative <em>toolkit.</em></h3><div className="skills-columns"><div><h4>What I do</h4><ul className="skill-list">{content.skills.map(skill => <li key={skill}>{skill}</li>)}</ul></div><div><h4>What I work with</h4><ul className="tool-list">{content.tools.map(tool => <li key={tool}>{tool}</li>)}</ul></div></div><p className="strengths">A detail-loving, adaptable, organized creative who’s always up for learning something new.</p></div>
+    <CreativeToolkit />
   </section>;
 }
 

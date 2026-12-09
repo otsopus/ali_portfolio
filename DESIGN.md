@@ -42,13 +42,13 @@ typography:
     letterSpacing: "-.035em"
   body:
     fontFamily: "'Manrope Variable', sans-serif"
-    fontSize: "16px"
-    lineHeight: 1.65
+    fontSize: "1rem"
+    lineHeight: 1.75
   label:
     fontFamily: "'Manrope Variable', sans-serif"
-    fontSize: "14px"
+    fontSize: ".9375rem"
     fontWeight: 650
-    lineHeight: 1.65
+    lineHeight: 1.5
   serif-accent:
     fontFamily: "'Bodoni Moda Variable', Georgia, serif"
     fontWeight: 500
@@ -158,7 +158,7 @@ The palette combines warm burgundy with soft paper colors; artwork retains its o
 
 ### Secondary
 
-- **Soft Blush** (`blush`): introductory paper, gallery frames, tool tags, and light text on the About surface.
+- **Soft Blush** (`blush`): introductory paper, gallery frames and light text on the About surface.
 - **Dusty Rose** (`rose`): the contact section's full-width surface.
 - **Soft Lavender** (`lavender`): floating navigation and its mobile menu.
 - **Portrait Lavender** (`portrait-ground`): the photo ground behind the graduation portrait; distinct from navigation lavender.
@@ -186,15 +186,15 @@ The palette combines warm burgundy with soft paper colors; artwork retains its o
 
 **Body Font:** Manrope Variable, with sans-serif fallback.
 
-**Accent Font:** Bodoni Moda Variable, with Georgia and serif fallbacks. Its italic face supplies the expressive accents, notes, captions, and wordmark. Fonts are self-hosted with `font-display: swap`.
+**Accent Font:** Bodoni Moda Variable, with Georgia and serif fallbacks. Its italic face supplies the expressive accents, notes, captions, and wordmark. Fonts are self-hosted with `font-display: swap`; only the used Manrope normal, Bricolage normal, and Bodoni italic Latin variable assets load. The root uses `100%`, and all type sizes use rem/em or fluid rem-based clamps to respect browser font preferences.
 
 ### Hierarchy
 
 - **Display:** the frontmatter's display role is the base h1 treatment. The introductory name tightens its first line to `.98`; its serif surname is `1.05em` with `1.1` line-height. Project titles use `clamp(3rem, 6vw, 5.5rem)`.
 - **Headline:** section headings use the headline role, with local responsive sizes for the résumé and contact sections.
-- **Title:** project collection titles use the title role. Experience organizations use display type at `20px`, weight `600`, `1.2` line-height, and `-.02em` tracking.
-- **Body:** the inherited body role supplies the base. Long descriptive paragraphs commonly use `13–15px` and `1.8–1.85` line-height; the introduction is constrained to `45ch`, About copy to `48ch`, and experience descriptions to `68ch`.
-- **Label:** action text uses the label role. Navigation uses `13px` at weight `600`; filters use `12px`. Small dates and captions remain subordinate to titles.
+- **Title:** project collection titles use the title role. Experience organizations use display type at `1.375rem`, weight `600`, `1.3` line-height, and `-.02em` tracking; compact views use `1.125rem` and mobile uses `1.25rem`. Project-story subheads use `1.75rem` (`1.5rem` on mobile).
+- **Body:** the inherited body role supplies the base. Reading copy uses `--text-body: 1rem` (16px at default settings), with `1.75` line-height. Introductory, About, and contact copy use `--text-lead: clamp(1.0625rem, 1.2vw, 1.125rem)` (17–18px). The introduction is constrained to `50ch` (up to `58ch` on tablet), About copy to `48ch`, experience descriptions to `68ch`, and project-story paragraphs to `65ch`. About copy has weight `450` and `.005em` tracking on the dark surface.
+- **Label:** action text uses the label role. Navigation and actions use `--text-control: .9375rem` (15px), with navigation weight `600` and action weight `650`. Filters, dates, artwork captions, and footer details use `--text-meta: .875rem` (14px). These roles retain their size at every breakpoint; wrap or stack the layout instead of shrinking text.
 
 **The Two Voices Rule.** Use Bricolage Grotesque for structural headings and Bodoni Moda italic for their expressive accents; keep explanatory copy in Manrope.
 
@@ -204,7 +204,7 @@ The main content container is `min(1192px, calc(100% - 112px))`, centered. Secti
 
 The introduction uses two equal columns. Selected work uses two columns with `44px` row and `35px` column gaps; even cards begin `65px` lower. About uses `1.15fr 1fr` with a `100px` gap. The résumé uses `.85fr 1.55fr` with a `90px` gap. Project stories and galleries use two columns, while context uses three.
 
-At `1100px` and below, outer gutters become `40px` and major gaps tighten. At `800px`, gutters become `24px`, section padding becomes `76px`, and the introduction stacks; the project grid remains two columns and its stagger reduces to `45px`. At `600px`, gutters become `20px`, section padding becomes `64px`, navigation collapses into a toggled menu, and work, About, résumé, skills, project context, stories, and galleries use one column. Staggering is removed from project cards. Mobile anchor scrolling reserves `104px`. These maximum-width rules are inclusive and cascade in that order.
+At `1100px` and below, outer gutters become `40px` and major gaps tighten. At `800px`, gutters become `24px`, section padding becomes `76px`, and the introduction, résumé columns, section introduction, and contact invitation stack; the project grid remains two columns and its stagger reduces to `45px`. At `700px`, gutters become `20px`, section padding becomes `64px`, navigation collapses into a toggled menu, and work, About, résumé, skills, project context, stories, and galleries use one column. Staggering is removed from project cards. Mobile anchor scrolling reserves `104px`. These maximum-width rules are inclusive and cascade in that order.
 
 The scrapbook retains a bounded, positioned composition as it shrinks: desktop height is `510px`, compact height at `1100px` and below is `470px`, tablet height at `800px` and below is `480px`, and mobile height is `400px` with a `350px` preferred width. The note narrows from `210px` to `190px` at the compact breakpoint and `176px` on mobile, where its padding is `16px`. Wide screens at `1440px` and above increase the hero's top padding to `160px` and column gap to `50px`.
 
@@ -236,9 +236,9 @@ Primary actions pair Burgundy Ink with Warm Page text, using the small radius an
 
 All links and buttons receive a `3px` Rose Focus outline offset by `5px` when keyboard focused. Mobile hero and résumé actions use `50px` minimum heights. The skip link appears on focus and moves focus to the content without changing the current project hash. Project headings receive programmatic focus on navigation and explicitly suppress their own outline; this exception does not apply to interactive controls. No input or form component is implemented.
 
-### Filters and tags
+### Filters
 
-Category filters are button pills with `44px` minimum height; their selected state reverses ink and page colors. Unselected hover adds a blush ground. Selection is represented with `aria-pressed` and collection count feedback is live. At mobile width, filters use `42px` minimum height and smaller labels. Tool tags are noninteractive blush labels using the tag radius and frontmatter padding.
+Category filters are button pills with `44px` minimum height; their selected state reverses ink and page colors. Unselected hover adds a blush ground. Selection is represented with `aria-pressed` and collection count feedback is live. At mobile width, filters use `42px` minimum height, retain their 14px labels, and wrap with 6px gaps.
 
 ### Navigation
 
@@ -248,11 +248,19 @@ The lavender floating header contains an italic wordmark, section links, and a b
 
 Each collection is one linked card containing a colored artwork preview, title, category, descriptive line, and arrow. Cards have no enclosing border or independent card shadow. Hover and keyboard focus raise preview images by `6px`, rotate them `-2deg`, and reverse the circular open indicator. Preview media is presentational because the card itself carries the title and action.
 
+The PaBurrito collection thumbnail gives its three images equal 36% widths, with staggered centers at 42%, 44%, and 62% of the preview height and left offsets of 5%, 32%, and 59%. Rotations of −8°/3°/8° and successive stacking layers create an overlapping scrapbook collage. Each picture retains a substantial visible area, with the logo and campaign headlines readable, and stays within the preview frame. These rules are scoped to the collection card; the project-page hero retains its existing composition.
+
 Project galleries use blush rounded frames with `30px` padding, changing to `18px` on mobile. Original images remain contained and can open individually. A final unpaired gallery item spans the desktop grid with a `650px` cap. Project pages provide a return link and a next-collection link.
 
 ### Experience disclosure
 
-Two category buttons select work experience or leadership; only the selected category has the ink underline, ink text, and bold weight. Their selection is exposed with `aria-pressed`. Each résumé row is a full-width transparent disclosure button, pairing organization and role with dates and a plus icon. Rows use fine bottom rules and frontmatter padding. Expansion rotates the plus `45deg`, reveals descriptive copy, and exposes `aria-expanded` / `aria-controls`. At most one row is open, and it can be collapsed. Changing category opens its first entry. The sidecar uses native `details`/`summary` for a standalone preview; the application uses React-controlled buttons.
+Two category buttons select work experience or leadership; only the selected category has the ink underline, ink text, and bold weight. Their selection is exposed with `aria-pressed`. Each résumé row is a full-width transparent disclosure button, pairing organization and role with dates and a plus icon. Rows use fine bottom rules and frontmatter padding. Expansion rotates the plus `45deg`, reveals descriptive copy, and exposes `aria-expanded` / `aria-controls`. At 700px and below, dates sit beneath the role, with the disclosure icon in a separate right-hand column. Dates retain `1.5` line-height. At most one row is open, and it can be collapsed. Changing category opens its first entry. The sidecar uses native `details`/`summary` for a standalone preview; the application uses React-controlled buttons.
+
+### Creative toolkit
+
+The toolkit is a named section at `#toolkit` within the résumé. Soft Blush owns its full surface, with Burgundy Ink text and an inset Lavender tools area, matching the introduction and the site’s pink paper palette. It uses the existing medium radius, 48px desktop padding, 32px tablet padding, and 28px by 20px mobile padding. A large Bricolage heading with a Bodoni italic accent and the existing star motif brings it up to the prominence of the other major sections.
+
+“What I do” presents the seven source skills as a vertical list: one capability per row, diamond markers, fine burgundy separators, and 19px display text (18px on mobile). Keep the factual labels in `content.skills`; do not replace them with proficiency levels or added claims. “What I work with” presents all nine source tools in a three-column icon-and-name grid, changing to two columns at 700px. Tools use 15px semibold labels and locally authored, decorative SVG glyphs in warm-paper badges; they require no external service or icon font. These are visual identifiers, not interactive controls or a claim to official brand artwork. The section stacks at 800px. The original strengths sentence remains beneath both columns in 16px body copy. Burgundy on Blush has 9.2:1 contrast; Burgundy on Lavender has 8.7:1 contrast (rounded).
 
 ### Scrapbook prints and note
 
@@ -260,7 +268,7 @@ The portrait sits on Print Paper over Portrait Lavender. Two real artwork prints
 
 ### Contact actions
 
-The rose contact surface combines a large invitation, primary email action, linked email address, copy button, and LinkedIn and phone links. The copy button has a `44px` square target and visible `role="status"` feedback for success or failure, cleared after `5000ms`. Contact remains a set of direct actions; the implementation has no form.
+The rose contact surface combines a large invitation, primary email action, linked email address, copy button, and LinkedIn and phone links. The copy button has a `44px` square target and visible `role="status"` feedback for success or failure, cleared after `5000ms`. Copy feedback occupies its own grid row so longer messages can increase the layout height. Contact remains a set of direct actions; the implementation has no form.
 
 ## Do's and Don'ts
 

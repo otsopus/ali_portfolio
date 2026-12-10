@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import content from './content.json';
+import HangingScrapbook from './HangingScrapbook.jsx';
 
 const asset = (name) => `/assets/${name}.webp`;
 const filters = [['all', 'All work'], ['branding', 'Branding'], ['social', 'Social media'], ['internal', 'Internal & events']];
@@ -135,11 +136,7 @@ function Hero() {
         <div className="hero-footnote"><span className="tiny-flower" aria-hidden="true"><Icon name="star" /></span><span>Business mind. Creative heart.</span></div>
       </Reveal>
       <Reveal className="scrapbook" variant="hero-collage" aria-label="A glimpse of Ali and her creative work">
-        <a className="art-print print-one" href="#project/advocacy" aria-label="Explore Ali’s advocacy designs"><img src={asset('human-rights')} alt="" width="380" height="380" /><span>stories with purpose</span></a>
-        <figure className="portrait-print"><div className="portrait-ground"><img src={asset('ali-portrait')} alt="Ali Domingo in her UP graduation attire" width="1033" height="1549" fetchPriority="high" /></div><figcaption>hi, that’s me!</figcaption></figure>
-        <a className="art-print print-two" href="#project/paburrito" aria-label="Explore the PaBurrito project"><img src={asset('paburrito-launch')} alt="" width="648" height="810" /><span>ideas, made real.</span></a>
-        <div className="scrapbook-note"><span>A little strategy.<br />A lot of heart.</span><Icon name="star" /></div>
-        <span className="scrapbook-spark" aria-hidden="true"><Icon name="star" /></span>
+        <HangingScrapbook />
       </Reveal>
     </div>
     <Reveal className="hero-bottom wrap"><span>Welcome to my little corner of the internet.</span><a href="#work">Take a look around <Icon name="down" /></a></Reveal>

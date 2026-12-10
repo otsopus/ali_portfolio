@@ -78,7 +78,7 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
 .nav-contact:hover { background: var(--color-ink-deep); }
 .nav-contact .icon { width: 18px; height: 18px; }
 .menu-toggle { display: none; }
-.hero { padding-top: 148px; background: var(--color-blush); }
+.hero { padding-top: 148px; background: var(--color-blush); overflow: clip; }
 .hero-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: center; min-height: 520px; }
 .hero-copy { min-width: 0; padding-block: 25px; position: relative; z-index: 2; }
 .hero h1 { max-width: 10ch; line-height: .98; }
@@ -100,18 +100,34 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
 .art-print span { display: block; font-size: var(--text-meta); text-align: center; padding-block: 6px; font-weight: 550; color: var(--color-body); }
 .print-one { width: 33%; top: 6px; left: 0; rotate: -12deg; }
 .print-two { width: 32%; right: -1%; bottom: 130px; rotate: 12deg; }
-.scrapbook:hover .print-one, .scrapbook:focus-within .print-one { transform: translate(-9px,-8px); rotate: -16deg; }
-.scrapbook:hover .print-two, .scrapbook:focus-within .print-two { transform: translate(7px,6px); rotate: 16deg; }
 .art-print:focus-visible { z-index: 5; }
 .scrapbook-note { position: absolute; left: 0; bottom: 120px; width: 210px; padding: 20px; background: var(--color-butter); rotate: -7deg; box-shadow: var(--shadow-print); z-index: 4; }
 .scrapbook-note span { font-family: var(--font-serif); font-style: italic; font-size: 1.375rem; line-height: 1.2; }
 .scrapbook-note .icon { position: absolute; right: 10px; bottom: 10px; width: 16px; height: 16px; }
-.scrapbook-spark { position: absolute; right: 6%; top: 18px; rotate: 10deg; }
-.scrapbook-spark .icon { height: 38px; width: 38px; stroke-width: 1; }
 .hero-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 32px; margin-top: 24px; font-size: var(--text-meta); color: var(--color-body); }
 .hero-bottom a { display: flex; align-items: center; gap: 12px; min-height: 44px; }
 .hero-bottom a:hover { text-decoration: underline; }
 .hero-bottom .icon { width: 16px; height: 16px; }
+.hanging-stage { position: absolute; inset: 0; touch-action: pan-y; }
+.hanging-strings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; color: var(--color-ink); }
+.hanging-strings path { stroke: currentColor; stroke-width: 1.2; opacity: .65; vector-effect: non-scaling-stroke; }
+.hanging-strings .hanging-cord { stroke-width: 1.5; opacity: .8; }
+.hanging-strings circle { fill: currentColor; }
+.hanging-item { position: absolute; transform-origin: 50% 0; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.hanging-item img { pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.hanging-item .art-print { position: relative; width: 100%; cursor: grab; transition: none; }
+.hanging-item.print-one, .hanging-item.print-two { z-index: 3; }
+.hanging-item.print-one { top: 48px; }
+.hanging-item.portrait-print { top: 78px; }
+.hanging-item:focus-within { z-index: 7; }
+.hanging-item.is-dragging { z-index: 9; cursor: grabbing; }
+.hanging-item.is-dragging .art-print, .hanging-stage.is-dragging .string-clip { cursor: grabbing; }
+.string-clip { position: absolute; z-index: 5; top: -30px; left: calc(50% - 22px); display: grid; place-items: center; width: 44px; height: 44px; border: 0; padding: 6px 10px; background: transparent; color: var(--color-ink); cursor: grab; touch-action: none; border-radius: var(--radius-small); }
+.string-clip svg { width: 24px; height: 32px; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.string-clip .clip-grip { fill: var(--color-page); }
+.string-clip:hover .clip-grip, .string-clip:focus-visible .clip-grip { fill: var(--color-butter); }
+.hanging-help { position: absolute; left: 0; right: 0; bottom: -16px; text-align: center; font-size: var(--text-meta); font-weight: 550; line-height: 1.4; color: var(--color-body); pointer-events: none; }
+.hanging-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 /* A name uncovered in ink, followed by the prints being laid onto the page. */
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy.is-revealed .hero-name-first,
@@ -125,14 +141,8 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
   .hero-description { --hero-delay: 200ms; }
   .hero-actions { --hero-delay: 260ms; }
   .hero-footnote { --hero-delay: 320ms; }
-  .scrapbook.is-revealed > * { animation: hero-print-reveal 640ms var(--ease-out) var(--print-delay, 0ms) backwards; }
-  .print-one { --print-delay: 80ms; --print-x: 24px; --print-y: 24px; }
-  .print-two { --print-delay: 160ms; --print-x: -24px; --print-y: 18px; }
-  .scrapbook-note { --print-delay: 160ms; --print-x: 12px; --print-y: 20px; }
-  .scrapbook-spark { --print-delay: 120ms; --print-y: 10px; }
   .hero-copy:focus-within h1 > *,
-  .hero-copy:focus-within .hero-actions,
-  .scrapbook:focus-within > * { animation: none; }
+  .hero-copy:focus-within .hero-actions { animation: none; }
 }
 @keyframes hero-name-reveal {
   from { clip-path: inset(0 -.15em 100% -.15em); translate: 0 .25em; }
@@ -141,10 +151,6 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
 @keyframes hero-copy-reveal {
   from { opacity: 0; translate: 0 14px; }
   to { opacity: 1; translate: 0 0; }
-}
-@keyframes hero-print-reveal {
-  from { opacity: 0; translate: var(--print-x, 0px) var(--print-y, 32px); scale: .96; }
-  to { opacity: 1; translate: 0 0; scale: 1; }
 }
 .section-heading { display: flex; gap: 32px; justify-content: space-between; align-items: flex-end; }
 .section-heading h2 { max-width: 13ch; }
@@ -451,6 +457,8 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
   .hero-footnote { margin-top: 16px; }
   .scrapbook { height: 400px; max-width: 94%; width: 350px; margin-top: 28px; }
   .portrait-print { top: 36px; width: 60%; left: 22%; padding: 8px 8px 0; }
+  .hanging-item.portrait-print { top: 62px; }
+  .hanging-item.print-one { top: 38px; }
   .portrait-ground { height: 253px; }
   .portrait-print figcaption { font-size: 1.25rem; min-height: 44px; padding-inline: 3px; }
   .print-one { width: 35%; top: 0; left: 1%; rotate: -10deg; }
@@ -459,8 +467,6 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
   .art-print span { padding-block: 5px; }
   .scrapbook-note { left: -2%; width: 176px; padding: 16px; }
   .scrapbook-note span { font-size: 1.125rem; }
-  .scrapbook-spark { right: 2%; top: 0; }
-  .scrapbook-spark .icon { width: 29px; height: 29px; }
   .hero-bottom { flex-wrap: wrap; align-items: flex-start; gap: 20px; padding-block: 25px 26px; }
   .hero-bottom > span { max-width: 23ch; }
   .hero-bottom a { min-height: 32px; gap: 8px; }

@@ -19,6 +19,10 @@ STORY: Meet Ali, browse four authentic project collections, read her education a
 
 FIRST VIEWPORT: A floating lavender nav above a wide blush scrapbook. The left has a large burgundy introduction and work/contact actions; the right holds her cutout graduation portrait, two tilted authentic artwork prints, and a small personal note. The opening ends with a view into the selected-work section.
 
-FORM: Digital scrapbook, grounded candidate 3, seed cf122fa3. The user's explicit confirmation pins the direction. Signature interaction: a compact artwork fan spreads on hover/focus and each project opens a full, keyboard-accessible case-study panel. Active navigation follows reading position. Motion is a single portrait/artwork settling sequence and responsive gallery transitions; reduced motion removes movement.
+FORM: Digital scrapbook, grounded candidate 3, seed cf122fa3. The user's explicit confirmation pins the direction. Signature interaction: a compact artwork fan spreads on hover/focus and each project opens a full, keyboard-accessible case-study panel. Active navigation follows reading position. Motion extends the portrait/artwork settling into replaying scroll entrances for lower compositions. About uses a taped paper notebook, colored initial stamps, a heart accent, and a drawn underline. Skill lists use illustrated local SVG markers. Reduced motion skips entrances and keeps content visible.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+Refinements: background pairs an underlined heading with a lavender education note and individually revealed timeline entries. Reading text uses 18px/550, controls and metadata 16px, while the approved About introduction retains its original type treatment. Reveals reset only after a complete offscreen departure and preserve focused content.
+
+Hero entrance: a clipped name reveal leads an 800ms introduction sequence; real portrait and artwork prints settle in their own observed group, so the mobile collage starts in view. Both groups replay after a full departure. Reduced motion and keyboard focus preserve immediate access.

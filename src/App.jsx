@@ -4,6 +4,50 @@ import content from './content.json';
 const asset = (name) => `/assets/${name}.webp`;
 const filters = [['all', 'All work'], ['branding', 'Branding'], ['social', 'Social media'], ['internal', 'Internal & events']];
 
+function Reveal({ as: Element = 'div', variant = 'rise', delay = 0, className = '', style, children, ...props }) {
+  const element = useRef(null);
+  useEffect(() => {
+    const node = element.current;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const show = () => { node.classList.remove('is-pending'); node.classList.add('is-revealed'); };
+    if (!('IntersectionObserver' in window)) { show(); return; }
+    const reset = (leavingFocus = false) => {
+      if (preference.matches || (!leavingFocus && node.contains(document.activeElement))) return;
+      node.classList.remove('is-revealed');
+      node.classList.add('is-pending');
+    };
+    const isAway = () => {
+      const bounds = node.getBoundingClientRect();
+      return bounds.bottom < -96 || bounds.top > window.innerHeight + 96;
+    };
+    // Separate entry/exit boundaries avoid flicker as a translated print crosses the edge.
+    if (preference.matches) show();
+    else if (node.getBoundingClientRect().top >= window.innerHeight) reset();
+    const entrance = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) show();
+    }, { threshold: 0, rootMargin: '0px 0px -32px 0px' });
+    const departure = new IntersectionObserver(entries => {
+      if (entries.some(entry => !entry.isIntersecting) && isAway()) reset();
+    }, { threshold: 0, rootMargin: '96px 0px 96px 0px' });
+    entrance.observe(node);
+    departure.observe(node);
+    const onPreference = () => { if (preference.matches || !isAway()) show(); else reset(); };
+    const onFocus = () => show();
+    const onBlur = event => { if (!node.contains(event.relatedTarget) && isAway()) reset(true); };
+    preference.addEventListener('change', onPreference);
+    node.addEventListener('focusin', onFocus);
+    node.addEventListener('focusout', onBlur);
+    return () => {
+      entrance.disconnect();
+      departure.disconnect();
+      preference.removeEventListener('change', onPreference);
+      node.removeEventListener('focusin', onFocus);
+      node.removeEventListener('focusout', onBlur);
+    };
+  }, []);
+  return <Element ref={element} data-reveal={variant} className={className} style={{ '--reveal-delay': `${delay}ms`, ...style }} {...props}>{children}</Element>;
+}
+
 function Icon({ name = 'arrow', className = '', ...props }) {
   const paths = {
     arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
@@ -15,6 +59,10 @@ function Icon({ name = 'arrow', className = '', ...props }) {
     close: <path d="m6 6 12 12M6 18 18 6" />,
     download: <><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" /></>,
     star: <path d="m12 2 2.7 6.6L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-3.4Z" />,
+    heart: <path d="M12 21S2 15 2 8.5C2 2.5 9 1 12 7c3-6 10-4.5 10 1.5C22 15 12 21 12 21Z" />,
+    graduation: <><path d="m2 9 10-5 10 5-10 5L2 9Zm4 3v6c3 3 9 3 12 0v-6M22 9v8" /></>,
+    linkedin: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M7.5 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4" /></>,
+    phone: <path d="m8 3 3 5-3 3c1.3 2.5 2.5 3.7 5 5l3-3 5 3c-1 4-3 6-7 4C8 17 4 13 3 7c-.5-3 2-4 5-4Z" />,
   };
   return <svg className={`icon ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>{paths[name]}</svg>;
 }
@@ -35,26 +83,25 @@ function ToolIcon({ tool }) {
   return <svg className="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{glyphs[tool]}</svg>;
 }
 
+function SkillIcon({ index }) {
+  const marks = [
+    <><rect x="5" y="3" width="14" height="18" rx="1" /><circle cx="10" cy="8" r="1.5" /><path d="m7 15 4-4 6 6M8 19h8" /></>,
+    <><path d="M5 4h14v12H9l-4 4V4Z" /><path d="m10 8 5 3-5 2V8Z" /></>,
+    <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m10 9 5 3-5 3V9ZM7 5v14M17 5v14M3 9h4m-4 6h4m10-6h4m-4 6h4" /></>,
+    <><path d="m4 10 12-5v14L4 14v-4Zm12-2 4-2v12l-4-2M6 15l2 6h4l-2-5M4 10H2v4h2" /></>,
+    <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M7 3v4m10-4v4M3 10h18m-14 5 3 3 6-5" /></>,
+    <><path d="M3 7h7l2 2h9v11H3V7Zm2 0V3h14v6M7 13h10M7 16h7" /></>,
+    <><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z" /><path d="M19 2v4m-2-2h4" /></>,
+  ];
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{marks[index]}</svg>;
+}
+
 function CreativeToolkit() {
-  const section = useRef(null);
-  useEffect(() => {
-    // Each composition gets its own cue so the tools arrive on screen on mobile, too.
-    if (!('IntersectionObserver' in window)) return;
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('is-revealed');
-        observer.unobserve(entry.target);
-      }
-    }, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
-    section.current.querySelectorAll('[data-toolkit-reveal]').forEach(element => observer.observe(element));
-    return () => observer.disconnect();
-  }, []);
-  return <section ref={section} className="skills-section" id="toolkit" aria-labelledby="toolkit-title">
-    <div className="toolkit-heading" data-toolkit-reveal><h3 id="toolkit-title">My creative <em>toolkit.<svg className="toolkit-underline" viewBox="0 0 180 12" fill="none" aria-hidden="true"><path d="M3 8Q75 0 177 5" pathLength="1" /></svg></em></h3><Icon name="star" /></div>
+  return <section className="skills-section" id="toolkit" aria-labelledby="toolkit-title">
+    <Reveal className="toolkit-heading"><h3 id="toolkit-title">My creative <em>toolkit.<svg className="toolkit-underline" viewBox="0 0 180 12" fill="none" aria-hidden="true"><path d="M3 8Q75 0 177 5" pathLength="1" /></svg></em></h3><Icon name="star" /></Reveal>
     <div className="skills-columns">
-      <div className="skills-capabilities"><h4>What I do</h4><ul className="skill-list">{content.skills.map(skill => <li key={skill}>{skill}</li>)}</ul></div>
-      <div className="tool-panel"><h4>What I work with</h4><ul className="tool-list" data-toolkit-reveal>{content.tools.map((tool, index) => <li key={tool} style={{ '--tool-delay': `${index * 30}ms`, '--tool-angle': `${index % 2 ? 7 : -7}deg` }}><span className="tool-symbol"><ToolIcon tool={tool} /></span><span>{tool}</span></li>)}</ul></div>
+      <div className="skills-capabilities"><Reveal as="h4">What I do</Reveal><ul className="skill-list">{content.skills.map((skill, index) => <Reveal as="li" key={skill}><span className={`skill-mark skill-mark-${index % 3}`}><SkillIcon index={index} /></span><span>{skill}</span></Reveal>)}</ul></div>
+      <div className="tool-panel"><Reveal as="h4">What I work with</Reveal><Reveal as="ul" className="tool-list">{content.tools.map((tool, index) => <li key={tool} style={{ '--tool-delay': `${index * 30}ms`, '--tool-angle': `${index % 2 ? 7 : -7}deg` }}><span className="tool-symbol"><ToolIcon tool={tool} /></span><span>{tool}</span></li>)}</Reveal></div>
     </div>
     <p className="strengths">A detail-loving, adaptable, organized creative who’s always up for learning something new.</p>
   </section>;
@@ -80,22 +127,22 @@ function Header({ active, isProject }) {
 function Hero() {
   return <section className="hero" id="top" aria-labelledby="intro-title">
     <div className="hero-layout wrap">
-      <div className="hero-copy">
-        <h1 id="intro-title">Ali <em>Domingo.</em></h1>
+      <Reveal className="hero-copy" variant="hero-copy">
+        <h1 id="intro-title"><span className="hero-name-first">Ali</span> <em>Domingo.</em></h1>
         <p className="hero-thought">A storyteller at heart.<br />A strategist in the making.</p>
         <p className="hero-description">A business administration graduate from UP Diliman, bringing ideas to life through visual storytelling, thoughtful content, and a little creative curiosity.</p>
         <div className="hero-actions"><a className="button button-primary" href="#work">Explore my work <Icon name="diagonal" /></a><a className="text-link" href="#about">A little about me <Icon /></a></div>
         <div className="hero-footnote"><span className="tiny-flower" aria-hidden="true"><Icon name="star" /></span><span>Business mind. Creative heart.</span></div>
-      </div>
-      <div className="scrapbook" aria-label="A glimpse of Ali and her creative work">
+      </Reveal>
+      <Reveal className="scrapbook" variant="hero-collage" aria-label="A glimpse of Ali and her creative work">
         <a className="art-print print-one" href="#project/advocacy" aria-label="Explore Ali’s advocacy designs"><img src={asset('human-rights')} alt="" width="380" height="380" /><span>stories with purpose</span></a>
         <figure className="portrait-print"><div className="portrait-ground"><img src={asset('ali-portrait')} alt="Ali Domingo in her UP graduation attire" width="1033" height="1549" fetchPriority="high" /></div><figcaption>hi, that’s me!</figcaption></figure>
         <a className="art-print print-two" href="#project/paburrito" aria-label="Explore the PaBurrito project"><img src={asset('paburrito-launch')} alt="" width="648" height="810" /><span>ideas, made real.</span></a>
         <div className="scrapbook-note"><span>A little strategy.<br />A lot of heart.</span><Icon name="star" /></div>
         <span className="scrapbook-spark" aria-hidden="true"><Icon name="star" /></span>
-      </div>
+      </Reveal>
     </div>
-    <div className="hero-bottom wrap"><span>Welcome to my little corner of the internet.</span><a href="#work">Take a look around <Icon name="down" /></a></div>
+    <Reveal className="hero-bottom wrap"><span>Welcome to my little corner of the internet.</span><a href="#work">Take a look around <Icon name="down" /></a></Reveal>
   </section>;
 }
 
@@ -113,21 +160,21 @@ function Work() {
   const [filter, setFilter] = useState('all');
   const projects = content.projects.filter(p => filter === 'all' || p.filters.includes(filter));
   return <section className="work-section section-space wrap" id="work" aria-labelledby="work-title">
-    <div className="section-heading"><h2 id="work-title">Made with <em>purpose.</em></h2><p>A selection of ideas I’ve helped bring to life.<br />A little bit of strategy, a whole lot of making.</p></div>
+    <Reveal className="section-heading"><h2 id="work-title">Made with <em>purpose.</em></h2><p>A selection of ideas I’ve helped bring to life.<br />A little bit of strategy, a whole lot of making.</p></Reveal>
     <div className="work-toolbar"><div className="work-filters" role="group" aria-label="Filter creative work">{filters.map(([id, label]) => <button key={id} className={filter === id ? 'filter-button is-selected' : 'filter-button'} aria-pressed={filter === id} onClick={() => setFilter(id)}>{label}</button>)}</div><span className="work-count" aria-live="polite">{projects.length} {projects.length === 1 ? 'collection' : 'collections'}</span></div>
     <div className="project-grid">
-      {projects.map(project => <a className="project-card" key={project.id} href={`#project/${project.id}`}>
+      {projects.map((project, index) => <Reveal as="a" variant="paper" className="project-card" key={project.id} href={`#project/${project.id}`} style={{ '--reveal-angle': `${index % 2 ? 2 : -2}deg` }}>
         <ProjectPreview theme={project.theme} />
         <div className="project-caption"><div><h3>{project.title}</h3><p className="project-category">{project.category}</p><p className="project-subtitle">{project.subtitle}</p></div><Icon name="diagonal" /></div>
-      </a>)}
+      </Reveal>)}
     </div>
   </section>;
 }
 
 function About() {
   return <section className="about-section section-space" id="about" aria-labelledby="about-title"><div className="about-grid wrap">
-    <div className="about-intro"><h2 id="about-title">A business mind.<br />A <em>creative heart.</em></h2><p>I see every project as a chance to build something that connects, empowers, and makes people feel seen.</p><p>Whether I’m leading a team or crafting a message, I’m driven by the belief that even the smallest ideas can spark lasting impact.</p><a className="text-link light-link" href="#experience">Get to know my journey <Icon /></a></div>
-    <div className="ali-notes"><p className="notes-heading">There’s a little of me in everything I do.</p>{[['A', 'Aspirations', 'fuel me.'], ['L', 'Leadership', 'challenges me.'], ['I', 'Ideas', 'inspire me.']].map(([letter, word, phrase]) => <div className="ali-note" key={letter}><span className="ali-initial" aria-hidden="true">{letter}</span><p><strong>{word}</strong><br />{phrase}</p></div>)}</div>
+    <Reveal className="about-intro"><div className="about-heart" aria-hidden="true"><Icon name="heart" /><Icon name="star" /></div><h2 id="about-title">A business mind.<br />A <em className="about-accent">creative heart.<svg viewBox="0 0 340 20" fill="none" aria-hidden="true"><path d="M4 13Q140 1 334 8M68 18Q212 9 296 15" pathLength="1" /></svg></em></h2><p>I see every project as a chance to build something that connects, empowers, and makes people feel seen.</p><p>Whether I’m leading a team or crafting a message, I’m driven by the belief that even the smallest ideas can spark lasting impact.</p><a className="text-link light-link" href="#experience">Get to know my journey <Icon /></a></Reveal>
+    <Reveal variant="paper" className="ali-notes"><span className="note-tape" aria-hidden="true" /><p className="notes-heading">There’s a little of me<br />in everything I do.</p>{[['A', 'Aspirations', 'fuel me.'], ['L', 'Leadership', 'challenges me.'], ['I', 'Ideas', 'inspire me.']].map(([letter, word, phrase], index) => <div className="ali-note" key={letter} style={{ '--note-delay': `${120 + index * 90}ms` }}><span className="ali-initial" aria-hidden="true">{letter}</span><p><strong>{word}</strong><br />{phrase}</p><Icon name={index === 0 ? 'star' : index === 1 ? 'arrow' : 'heart'} /></div>)}<span className="note-signature" aria-hidden="true">ali.<Icon name="star" /></span></Reveal>
   </div></section>;
 }
 
@@ -136,9 +183,24 @@ function Experience() {
   const [openId, setOpenId] = useState('upaa');
   const switchType = (next) => { setType(next); setOpenId(content[next][0].id); };
   return <section className="resume-section section-space wrap" id="experience" aria-labelledby="experience-title">
-    <div className="resume-layout"><aside className="resume-aside"><h2 id="experience-title">A little<br /><em>background.</em></h2><p>Creative thinking, practical experience, and a willingness to keep learning.</p><a className="button button-outline" href="/ali-domingo-resume.pdf" download>Download résumé <Icon name="download" /></a><div className="education"><Icon name="star" /><h3>{content.education.school}</h3><p>{content.education.degree}</p><span>{content.education.dates} <span aria-hidden="true">·</span> GWA {content.education.gwa}</span></div></aside>
-      <div className="experience-main"><div className="experience-switch" role="group" aria-label="Choose experience category"><button className={type === 'experience' ? 'is-selected' : ''} aria-pressed={type === 'experience'} onClick={() => switchType('experience')}>Work experience</button><button className={type === 'leadership' ? 'is-selected' : ''} aria-pressed={type === 'leadership'} onClick={() => switchType('leadership')}>Leadership</button></div>
-        <div className="experience-list">{content[type].map(item => <article className={`experience-item ${openId === item.id ? 'is-open' : ''}`} key={item.id}><h3><button className="experience-toggle" aria-expanded={openId === item.id} aria-controls={`experience-${item.id}`} onClick={() => setOpenId(openId === item.id ? null : item.id)}><span><span className="experience-company">{item.organization}</span><span className="experience-role">{item.role}</span></span><span className="experience-meta"><span>{item.dates}</span><Icon name="plus" /></span></button></h3><div className="experience-description" id={`experience-${item.id}`} hidden={openId !== item.id}><p>{item.description}</p></div></article>)}</div>
+    <div className="resume-layout">
+      <aside className="resume-aside">
+        <Reveal className="resume-intro">
+          <span className="resume-flourish" aria-hidden="true"><Icon name="star" /><span /><Icon name="star" /></span>
+          <h2 id="experience-title">A little<br /><em className="background-accent">background.<svg viewBox="0 0 340 24" fill="none" aria-hidden="true"><path d="M5 16Q158 1 332 11M100 22Q228 12 299 17" pathLength="1" /></svg></em></h2>
+          <p>Creative thinking, practical experience, and a willingness to keep learning.</p>
+          <a className="button button-outline" href="/ali-domingo-resume.pdf" download>Download résumé <Icon name="download" /></a>
+        </Reveal>
+        <Reveal variant="paper" className="education">
+          <svg className="education-clip" viewBox="0 0 32 60" fill="none" aria-hidden="true"><path d="M23 41V11a8 8 0 0 0-16 0v35a6 6 0 0 0 12 0V15a4 4 0 0 0-8 0v26" /></svg>
+          <Icon name="graduation" />
+          <h3>{content.education.school}</h3><p>{content.education.degree}</p>
+          <span>{content.education.dates} <span aria-hidden="true">·</span> GWA {content.education.gwa}</span>
+        </Reveal>
+      </aside>
+      <div className="experience-main">
+        <Reveal className="experience-switch" role="group" aria-label="Choose experience category"><button className={type === 'experience' ? 'is-selected' : ''} aria-pressed={type === 'experience'} onClick={() => switchType('experience')}>Work experience</button><button className={type === 'leadership' ? 'is-selected' : ''} aria-pressed={type === 'leadership'} onClick={() => switchType('leadership')}>Leadership</button></Reveal>
+        <div className="experience-list">{content[type].map(item => <Reveal as="article" className={'experience-item ' + (openId === item.id ? 'is-open' : '')} key={item.id}><h3><button className="experience-toggle" aria-expanded={openId === item.id} aria-controls={'experience-' + item.id} onClick={() => setOpenId(openId === item.id ? null : item.id)}><span><span className="experience-company">{item.organization}</span><span className="experience-role">{item.role}</span></span><span className="experience-meta"><span>{item.dates}</span><Icon name="plus" /></span></button></h3><div className="experience-description" id={'experience-' + item.id} hidden={openId !== item.id}><p>{item.description}</p></div></Reveal>)}</div>
       </div>
     </div>
     <CreativeToolkit />
@@ -155,14 +217,30 @@ function Contact() {
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setCopyMessage(''), 5000);
   };
-  return <footer className="contact-section" id="contact"><div className="contact-inner wrap"><div className="contact-top"><h2>Got a story<br /><em>to tell?</em></h2><div className="contact-copy"><p>A project, an opportunity, or just a hello.<br />I’m all ears (and heart).</p><a className="button button-primary" href={`mailto:${content.email}`}>Let’s make something meaningful <Icon name="diagonal" /></a></div></div><div className="contact-links"><div className="email-link-group"><a href={`mailto:${content.email}`}>{content.email}</a><button className="copy-button" aria-label="Copy email address" onClick={copyEmail}><Icon name="copy" /></button><span className="copy-feedback" role="status">{copyMessage}</span></div><div className="social-links"><a href={content.linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="diagonal" /></a><a href={`tel:${content.phone.replaceAll(' ', '')}`}>Call me <Icon name="diagonal" /></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Ali Domingo</span><span>Made of ideas, intention & a little heart.</span><a href="#top">Back to top <Icon name="down" /></a></div></div></footer>;
+  return <footer className="contact-section" id="contact"><div className="contact-inner wrap">
+    <div className="contact-top">
+      <Reveal className="contact-intro">
+        <h2>Got a story <em className="contact-accent">to tell?<svg viewBox="0 0 180 16" fill="none" aria-hidden="true"><path d="M3 11Q76 1 177 7M50 15Q114 8 159 12" pathLength="1" /></svg></em></h2>
+        <p>A project, an opportunity, or just a hello.<br />I’m all ears (and heart).</p>
+      </Reveal>
+      <Reveal className="contact-actions" delay={80}>
+        <a className="button button-primary contact-email-action" href={'mailto:' + content.email}>Let’s make something meaningful <Icon name="diagonal" /></a>
+        <div className="email-link-group"><a href={'mailto:' + content.email}>{content.email}</a><button className="copy-button" aria-label="Copy email address" onClick={copyEmail}><Icon name="copy" /></button><span className="copy-feedback" role="status">{copyMessage}</span></div>
+        <div className="social-links">
+          <a className="contact-social contact-linkedin" href={content.linkedin} target="_blank" rel="noreferrer"><Icon name="linkedin" /><span>LinkedIn</span><Icon name="diagonal" className="social-arrow" /></a>
+          <a className="contact-social contact-phone" href={'tel:' + content.phone.replaceAll(' ', '')}><Icon name="phone" /><span>Call me</span><Icon name="diagonal" className="social-arrow" /></a>
+        </div>
+      </Reveal>
+    </div>
+    <div className="footer-bottom"><span>© {new Date().getFullYear()} Ali Domingo</span><span>Made of ideas, intention & a little heart.</span><a href="#top">Back to top <Icon name="down" /></a></div>
+  </div></footer>;
 }
 
 function ProjectPage({ project }) {
   const heading = useRef(null);
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, [project.id]);
   const next = content.projects[(content.projects.indexOf(project) + 1) % content.projects.length];
-  return <main className={`project-page project-${project.theme}`} id="top"><div className="wrap"><a className="back-link text-link" href="#work"><Icon /> Back to my work</a><div className="project-page-heading"><h1 ref={heading} tabIndex="-1">{project.title}</h1><p className="project-page-subtitle">{project.subtitle}</p></div><div className="project-hero-art" role="img" aria-label={`A selection of Ali’s original ${project.title} artwork`}><ProjectPreview theme={project.theme} showOpen={false} /></div><div className="project-context"><div><span>My role</span><p>{project.role}</p></div><div><span>The setting</span><p>{project.context}</p></div><div><span>The work</span><p>{project.category}</p></div></div><div className="project-story"><p className="project-intro">{project.intro}</p><div><h2>My part in the story</h2><p>{project.contribution}</p><p>{project.note}</p></div></div><p className="gallery-hint">A closer look <Icon name="down" /><span>Select any piece to open the full image.</span></p><div className="project-gallery">{project.images.map(image => <figure key={image.src}><a href={asset(image.src)} target="_blank" rel="noreferrer" aria-label={`Open full image: ${image.caption}`}><img src={asset(image.src)} alt={image.alt} loading="lazy" /></a><figcaption>{image.caption}<Icon name="diagonal" /></figcaption></figure>)}</div><div className="next-project"><span>Keep exploring</span><a href={`#project/${next.id}`}><span>{next.title}</span><Icon name="diagonal" /></a></div></div><Contact /></main>;
+  return <main className={`project-page project-${project.theme}`} id="top"><div className="wrap"><a className="back-link text-link" href="#work"><Icon /> Back to my work</a><div className="project-page-heading"><h1 ref={heading} tabIndex="-1">{project.title}</h1><p className="project-page-subtitle">{project.subtitle}</p></div><div className="project-hero-art" role="img" aria-label={`A selection of Ali’s original ${project.title} artwork`}><ProjectPreview theme={project.theme} showOpen={false} /></div><div className="project-context"><div><span>My role</span><p>{project.role}</p></div><div><span>The setting</span><p>{project.context}</p></div><div><span>The work</span><p>{project.category}</p></div></div><Reveal className="project-story"><p className="project-intro">{project.intro}</p><div><h2>My part in the story</h2><p>{project.contribution}</p><p>{project.note}</p></div></Reveal><p className="gallery-hint">A closer look <Icon name="down" /><span>Select any piece to open the full image.</span></p><div className="project-gallery">{project.images.map(image => <Reveal as="figure" variant="paper" key={image.src}><a href={asset(image.src)} target="_blank" rel="noreferrer" aria-label={`Open full image: ${image.caption}`}><img src={asset(image.src)} alt={image.alt} loading="lazy" /></a><figcaption>{image.caption}<Icon name="diagonal" /></figcaption></Reveal>)}</div><Reveal className="next-project"><span>Keep exploring</span><a href={`#project/${next.id}`}><span>{next.title}</span><Icon name="diagonal" /></a></Reveal></div><Contact /></main>;
 }
 
 export default function App() {

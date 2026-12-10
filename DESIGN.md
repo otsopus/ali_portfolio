@@ -42,12 +42,12 @@ typography:
     letterSpacing: "-.035em"
   body:
     fontFamily: "'Manrope Variable', sans-serif"
-    fontSize: "1rem"
-    fontWeight: 500
+    fontSize: "1.125rem"
+    fontWeight: 550
     lineHeight: 1.75
   label:
     fontFamily: "'Manrope Variable', sans-serif"
-    fontSize: ".9375rem"
+    fontSize: "1rem"
     fontWeight: 650
     lineHeight: 1.5
   serif-accent:
@@ -153,7 +153,7 @@ The palette combines warm burgundy with soft paper colors; artwork retains its o
 
 ### Primary
 
-- **Burgundy Ink** (`ink`): headings, navigation text, selected controls, primary actions, and the dark About surface.
+- **Burgundy Ink** (`ink`): headings, navigation text, selected controls, primary actions, and the burgundy About surface.
 - **Deep Burgundy** (`ink-deep`): hover fill for primary and navigation contact actions.
 - **Rose Focus** (`focus`): the visible keyboard focus outline.
 
@@ -177,7 +177,7 @@ The palette combines warm burgundy with soft paper colors; artwork retains its o
 - **Muted Mauve** (`muted`): dates, captions, and supporting metadata.
 - **Pale Burgundy Rule** (`rule`): separators in the résumé and project context.
 - **Light Rose Copy** (`light-body`): supporting paragraphs on the dark About surface.
-- **Dark-Surface Mauve Rule** (`dark-rule`): separators between the personal initial-and-word rows on the dark About surface.
+- **Dark-Surface Mauve Rule** (`dark-rule`): a retained palette reference; the About notebook now uses Pale Burgundy Rule separators on Warm Page.
 
 **The Artwork Color Rule.** Preserve original artwork colors; place each collection on its implemented supporting ground.
 
@@ -193,9 +193,9 @@ The palette combines warm burgundy with soft paper colors; artwork retains its o
 
 - **Display:** the frontmatter's display role is the base h1 treatment. The introductory name tightens its first line to `.98`; its serif surname is `1.05em` with `1.1` line-height. Project titles use `clamp(3rem, 6vw, 5.5rem)`.
 - **Headline:** section headings use the headline role, with local responsive sizes for the résumé and contact sections.
-- **Title:** project collection titles use the title role. Experience organizations use display type at `1.375rem`, weight `600`, `1.3` line-height, and `-.02em` tracking; compact views use `1.125rem` and mobile uses `1.25rem`. Project-story subheads use `1.75rem` (`1.5rem` on mobile).
-- **Body:** the inherited body role supplies the base. Reading copy uses `--text-body: 1rem` (16px at default settings), with `1.75` line-height. Introductory, About, and contact copy use `--text-lead: clamp(1.0625rem, 1.2vw, 1.125rem)` (17–18px). The introduction is constrained to `50ch` (up to `58ch` on tablet), About copy to `48ch`, experience descriptions to `68ch`, and project-story paragraphs to `65ch`. Reading copy inherits `--weight-reading: 500` across descriptions, project captions, metadata, and footer details. About copy uses the same weight with `.005em` tracking on the dark surface. Headings and actions retain their stronger weights.
-- **Label:** action text uses the label role. Navigation and actions use `--text-control: .9375rem` (15px), with navigation weight `600` and action weight `650`. Filters, dates, artwork captions, and footer details use `--text-meta: .875rem` (14px). These roles retain their size at every breakpoint; wrap or stack the layout instead of shrinking text.
+- **Title:** project collection titles use the title role. Experience organizations use display type at `1.5rem`, weight `650`, `1.3` line-height, and `-.02em` tracking; compact and mobile views use `1.375rem`. Project-story subheads use `1.75rem` (`1.5rem` on mobile).
+- **Body:** the inherited body role supplies the base. Reading copy uses `--text-body: 1.125rem` (18px at default settings), with `1.75` line-height. Introductory, About, and contact copy use `--text-lead: clamp(1.0625rem, 1.2vw, 1.125rem)` (17–18px). The introduction is constrained to `50ch` (up to `58ch` on tablet), About copy to `48ch`, experience descriptions to `68ch`, and project-story paragraphs to `65ch`. Reading copy inherits `--weight-reading: 550` across descriptions, project captions, metadata, and footer details. About introduction copy preserves its approved 500 weight with `.005em` tracking on the dark surface. Headings and actions retain their stronger weights.
+- **Label:** action text uses the label role. Navigation and actions use `--text-control: 1rem` (16px), with navigation weight `600` and action weight `650`. Filters, dates, artwork captions, and footer details use `--text-meta: 1rem` (16px). These roles retain their size at every breakpoint; wrap or stack the layout instead of shrinking text.
 
 **The Two Voices Rule.** Use Bricolage Grotesque for structural headings and Bodoni Moda italic for their expressive accents; keep explanatory copy in Manrope.
 
@@ -239,7 +239,7 @@ All links and buttons receive a `3px` Rose Focus outline offset by `5px` when ke
 
 ### Filters
 
-Category filters are button pills with `44px` minimum height; their selected state reverses ink and page colors. Unselected hover adds a blush ground. Selection is represented with `aria-pressed` and collection count feedback is live. At mobile width, filters use `42px` minimum height, retain their 14px labels, and wrap with 6px gaps.
+Category filters are button pills with `44px` minimum height; their selected state reverses ink and page colors. Unselected hover adds a blush ground. Selection is represented with `aria-pressed` and collection count feedback is live. At mobile width, filters use `42px` minimum height, retain their 16px labels, and wrap with 6px gaps.
 
 ### Navigation
 
@@ -261,15 +261,33 @@ Two category buttons select work experience or leadership; only the selected cat
 
 The toolkit is a named section at `#toolkit` within the résumé. Its soft blush surface supports a restrained burgundy heading, an italic Bodoni accent, and a small star. The heading uses `clamp(2rem, 3vw, 2.75rem)`, with a 32–40px mobile range. Padding is 36px on desktop, 32px on tablet, and 28px by 20px on mobile. The tools sit directly on the section background; lavender is confined to compact 40px icon badges.
 
-“What I do” keeps the seven source skills in a vertical list, using 16px medium-weight Manrope (500), matching the tool names, small diamond markers, and pale separators. “What I work with” retains all nine source tools with 24px local SVG icons and 15px medium-weight names, arranged in three columns on desktop and two on mobile. Section subheads use 20px Bricolage. The two main columns stack at 800px. Preserve the factual labels and the original strengths sentence; do not add proficiency levels or claims. Burgundy on blush has 9.2:1 contrast, body copy on blush has 6.9:1, and burgundy on lavender has 8.7:1 (rounded).
+“What I do” keeps the seven source skills in a vertical list, using 18px Manrope (550), with tool names at 18px and weight 600, illustrated 36px markers, and pale separators. Each marker carries a distinct 22px local SVG for poster design, social content, editing, management, planning, records, or AI tools. Butter, lavender, and rose grounds alternate behind the burgundy strokes. “What I work with” retains all nine source tools with 24px local SVG icons and 18px semibold names, arranged in three columns on desktop and two on mobile. Section subheads use 20px Bricolage. The two main columns stack at 800px. Preserve the factual labels and the original strengths sentence; do not add proficiency levels or claims. Burgundy on blush has 9.2:1 contrast, body copy on blush has 6.9:1, and burgundy on lavender has 8.7:1 (rounded).
 
-The toolkit has a single paper-and-ink entrance: the italic accent gains a drawn curved underline over 650ms, the star makes a brief 700ms turn, and the tool badges settle from alternating 7° angles over 520ms with 30ms spacing (760ms total). The heading and tool grid each begin once when visible, keeping the stacked mobile tools from firing with the heading. Content is visible before JavaScript and throughout the sequence; observers disconnect on unmount and unobserve each completed cue. Fine-pointer hover inks a badge burgundy and gently tilts it, while skill diamonds subtly enlarge. Touch press uses the same ink feedback. These remain informational list items without extra tab stops. Reduced motion leaves the underline and content static, removes the tilt and diamond scaling, and retains a short 120ms color response. There are no looping effects or added dependencies.
+The toolkit has a single paper-and-ink entrance: the italic accent gains a drawn curved underline over 650ms, the star makes a brief 700ms turn, and the tool badges settle from alternating 7° angles over 520ms with 30ms spacing (760ms total). The heading and tool grid each begin when visible and replay after a full departure, keeping the stacked mobile tools from firing with the heading. Content is visible before JavaScript and throughout the sequence; entry and departure observers stay active for replay and disconnect on unmount. Fine-pointer hover inks a badge burgundy and gently tilts it, while skill markers gently turn and change to warm paper. Touch press uses the same ink feedback. These remain informational list items without extra tab stops. Reduced motion leaves the underline and content static, removes the tool tilt and skill-marker movement, and retains a short 120ms color response. There are no looping effects or added dependencies.
+
+### Scroll entrances and About notebook
+
+Lower content arrives as it enters the viewport and replays on subsequent visits: artwork and gallery prints settle from a small alternating angle over 700ms; reading groups, résumé columns, and contact content arrive with a quieter 24px movement and 600ms opacity transition. The About notebook is the focal composition. It sits on warm paper at a 2° angle, held by a pink tape detail, with lavender, butter, and rose initial stamps for the original Aspirations, Leadership, and Ideas copy. Its rows arrive in a bounded 780ms sequence. A heart accent and a drawn double underline carry the creative-heart phrase. The original biography and links are preserved.
+
+The shared Reveal component only queues offscreen content, observes each composition independently, and disconnects on unmount. Entry begins 32px inside the viewport; a separate departure observer resets the cue only after it is 96px outside the viewport, preventing edge flicker. Focused content stays visible, and leaving keyboard focus outside the viewport re-arms it. Direct anchor visits reveal their destination, and keyboard focus makes queued content visible immediately. No scroll-event handlers, looping effects, or motion dependencies are added. Reduced motion keeps content fully visible and skips entrances; changing the preference while on the page clears queued states. Notebook padding and stamp spacing adapt down to 320px. The notebook is a single paper composition, with fine ruled rows rather than separate cards.
+
+### Background papers and reading scale
+
+The background heading follows the About heading's Bricolage hierarchy, with a stronger 600-weight Bodoni accent, a drawn double underline, and a brief star turn on entry. Education is a single lavender paper note at −2°, carrying a burgundy paperclip, graduation glyph, 22px school name, 18px degree, and 16px semibold dates and GWA. The source facts remain intact. Each experience entry enters independently on a fine connected timeline; a filled dot marks the expanded entry, with a short 350ms description entrance. Mobile dates remain beneath the role, and a 24px icon column contains the rotated disclosure glyph.
+
+The site-wide reading baseline is 18px Manrope at weight 550 with 1.75 leading. Controls, dates, and metadata are 16px; controls and dates use 600–650 where needed for scanability. Experience organizations are 24px/650 on desktop and 22px on compact and mobile views. Project collection headings are 24–30px, with a 26px mobile setting. Tool names are 18px/600. The approved About introduction retains its 17–18px/500 copy and its existing 600-weight heading. Fonts stay self-hosted with the same three variable assets and swap behavior; no new font requests or animation dependencies are introduced.
 
 ### Scrapbook prints and note
+
+The hero uses two independently observed reveal groups: the introduction and the scrapbook. The name uncovers with a 700ms clipped ink reveal, offset by 100ms for the italic surname; supporting copy and actions follow in a bounded 800ms sequence. The portrait, artwork prints, butter note, and star settle from short directional offsets with 640ms entrances and up to 160ms staggering. This replaces the portrait's former standalone page-load animation. On stacked layouts the collage begins when it enters view, rather than spending its entrance below the fold. The name remains a single accessible heading, with inline-block surname treatment on tablet so the reveal can transform it. The shared departure observer re-arms both groups after scrolling away. Reduced motion skips the sequence, and keyboard focus reveals actions and artwork immediately. There are no looping effects or added dependencies.
 
 The portrait sits on Print Paper over Portrait Lavender. Two real artwork prints flank it with captions and independent rotations; the Butter Note overlaps in front. Hover or focus within the scrapbook spreads its artwork links. Each artwork print links to its corresponding project collection. The portrait caption is centered in a dedicated white-paper band, at 25px on desktop and 20px on mobile with 1.4 line-height. The right-hand artwork print sits 130px above the collage bottom and the note sits 120px above it, keeping both clear of the caption in resting and spread states. At 360px and below the note uses 156px width and 12px padding to avoid covering the adjacent artwork caption. Preserve this relationship between decoration, real work, and useful navigation.
 
 ### Contact actions
+
+The contact area is a compact two-column closing invitation: heading and supporting copy stay together on the left; the email action, linked address with copy control, and social actions form one aligned group on the right. The headline remains 32–48px at the original 600 weight with a 500-weight italic accent. The action group is capped at 440px, with 12px gaps. Desktop top padding stays 48px, reducing to 32px on mobile; the columns stack below 700px. The footer rule separates this invitation from the page credits.
+
+LinkedIn and Call Me are equal-width buttons with lavender and butter-yellow fills, a thin burgundy border, 16px/650 labels, and 48px minimum targets. Local LinkedIn and phone glyphs identify each action; directional arrows reinforce the links. Hover and keyboard focus reverse the colors to burgundy and warm paper. Fine-pointer hover nudges the arrow, while a brief stagger introduces the buttons on entry. The italic headline draws a double underline. All entrances replay through the shared reveal controller and skip movement for reduced motion. At 360px and below, arrows are omitted and email uses 16px so the address and button labels fit cleanly. Existing destinations and copy feedback are preserved.
 
 The rose contact surface combines a large invitation, primary email action, linked email address, copy button, and LinkedIn and phone links. The copy button has a `44px` square target and visible `role="status"` feedback for success or failure, cleared after `5000ms`. Copy feedback occupies its own grid row so longer messages can increase the layout height. Contact remains a set of direct actions; the implementation has no form.
 

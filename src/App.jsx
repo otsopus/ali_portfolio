@@ -36,11 +36,25 @@ function ToolIcon({ tool }) {
 }
 
 function CreativeToolkit() {
-  return <section className="skills-section" id="toolkit" aria-labelledby="toolkit-title">
-    <div className="toolkit-heading"><h3 id="toolkit-title">My creative <em>toolkit.</em></h3><Icon name="star" /></div>
+  const section = useRef(null);
+  useEffect(() => {
+    // Each composition gets its own cue so the tools arrive on screen on mobile, too.
+    if (!('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('is-revealed');
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+    section.current.querySelectorAll('[data-toolkit-reveal]').forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+  return <section ref={section} className="skills-section" id="toolkit" aria-labelledby="toolkit-title">
+    <div className="toolkit-heading" data-toolkit-reveal><h3 id="toolkit-title">My creative <em>toolkit.<svg className="toolkit-underline" viewBox="0 0 180 12" fill="none" aria-hidden="true"><path d="M3 8Q75 0 177 5" pathLength="1" /></svg></em></h3><Icon name="star" /></div>
     <div className="skills-columns">
       <div className="skills-capabilities"><h4>What I do</h4><ul className="skill-list">{content.skills.map(skill => <li key={skill}>{skill}</li>)}</ul></div>
-      <div className="tool-panel"><h4>What I work with</h4><ul className="tool-list">{content.tools.map(tool => <li key={tool}><span className="tool-symbol"><ToolIcon tool={tool} /></span><span>{tool}</span></li>)}</ul></div>
+      <div className="tool-panel"><h4>What I work with</h4><ul className="tool-list" data-toolkit-reveal>{content.tools.map((tool, index) => <li key={tool} style={{ '--tool-delay': `${index * 30}ms`, '--tool-angle': `${index % 2 ? 7 : -7}deg` }}><span className="tool-symbol"><ToolIcon tool={tool} /></span><span>{tool}</span></li>)}</ul></div>
     </div>
     <p className="strengths">A detail-loving, adaptable, organized creative who’s always up for learning something new.</p>
   </section>;

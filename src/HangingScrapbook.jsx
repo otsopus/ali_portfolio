@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react';
-import { advanceMotion, clamp, constrainMotion, restingMotion, stringPath } from './hanging-motion.js';
+import { advanceMotion, clamp, constrainMotion, createHangingLayout, moveTether, pendulumPose, restingMotion, stringPath } from './hanging-motion.js';
 
 const keepsakes = [
-  { id: 'advocacy', anchor: .15, label: 'advocacy print', seed: 7 },
-  { id: 'portrait', anchor: .51, label: 'Ali’s portrait', seed: -5 },
-  { id: 'paburrito', anchor: .88, label: 'PaBurrito print', seed: 8 },
-  { id: 'note', anchor: .08, label: 'yellow note', seed: -7 },
+  { id: 'advocacy', label: 'advocacy print', tilt: -5, seed: .025 },
+  { id: 'portrait', label: 'Ali’s portrait', tilt: 2, seed: -.025 },
+  { id: 'paburrito', label: 'PaBurrito print', tilt: 5, seed: -.025 },
+  { id: 'note', label: 'yellow note', tilt: -2, seed: .015 },
 ];
 const asset = name => `/assets/${name}.webp`;
 
@@ -25,20 +25,23 @@ export default function HangingScrapbook() {
     const svg = root.querySelector('.hanging-strings');
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     const items = keepsakes.map(config => ({
-      ...config, anchorRatio: config.anchor, node: root.querySelector(`[data-keepsake="${config.id}"]`),
+      ...config, node: root.querySelector(`[data-keepsake="${config.id}"]`),
       line: root.querySelector(`[data-string="${config.id}"]`),
       pin: root.querySelector(`[data-pin="${config.id}"]`), motion: restingMotion(),
     }));
     let frame = 0, previousTime = 0, visible = false, active = null, suppressed = null;
 
     const draw = item => {
-      const { motion: s, home, anchor } = item;
-      if (!home) return;
-      item.node.style.transform = `translate3d(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px, 0) rotate(${s.angle.toFixed(2)}deg)`;
-      item.line.setAttribute('d', stringPath(anchor, { x: home.x + s.x, y: home.y + s.y - 12 }));
+      if (!item.tether) return;
+      const pose = pendulumPose(item.motion, item.tether);
+      const dx = pose.x - item.tether.anchor.x;
+      const dy = pose.y - item.tether.anchor.y - item.restLength;
+      item.node.style.transform = 'translate3d(' + dx.toFixed(2) + 'px, ' + dy.toFixed(2) + 'px, 0) rotate(' + (item.baseTilt + pose.rotation).toFixed(2) + 'deg)';
+      item.line.setAttribute('d', stringPath(item.tether.anchor, pose));
     };
     const stop = () => { cancelAnimationFrame(frame); frame = 0; previousTime = 0; };
-    const reset = () => { items.forEach(item => { Object.assign(item.motion, restingMotion()); draw(item); }); };
+    const settle = () => { items.forEach(item => { Object.assign(item.motion, restingMotion()); draw(item); }); };
+    const reset = () => { items.forEach(item => { item.tether.length = item.restLength; }); settle(); };
     const tick = time => {
       frame = 0;
       const elapsed = previousTime ? (time - previousTime) / 1000 : 1 / 60;
@@ -47,8 +50,8 @@ export default function HangingScrapbook() {
       for (const item of items) {
         if (active?.item !== item || !active.moved) {
           if (preference.matches) Object.assign(item.motion, restingMotion());
-          else moving = advanceMotion(item.motion, elapsed) || moving;
-          constrainMotion(item.motion, item.bounds);
+          else moving = advanceMotion(item.motion, elapsed, item.tether.length) || moving;
+          constrainMotion(item.motion, item.tether);
         }
         draw(item);
       }
@@ -67,32 +70,34 @@ export default function HangingScrapbook() {
       if (drag.item.node.hasPointerCapture(drag.pointerId)) drag.item.node.releasePointerCapture(drag.pointerId);
       if (drag.moved) {
         suppressed = { id: drag.item.id, until: performance.now() + 450 };
-        if (cancelled || performance.now() - drag.lastTime > 100) drag.item.motion.vx = drag.item.motion.vy = 0;
+        if (cancelled || performance.now() - drag.lastTime > 100) drag.item.motion.omega = 0;
         if (preference.matches) { Object.assign(drag.item.motion, restingMotion()); draw(drag.item); }
         else schedule();
       }
     };
+    let measuredSizes = '';
     const measure = () => {
-      finish(true);
-      stop();
-      const box = root.getBoundingClientRect();
-      svg.setAttribute('viewBox', `0 0 ${root.clientWidth} ${root.clientHeight}`);
-      root.querySelector('.hanging-cord').setAttribute('d', `M 8 16 Q ${root.clientWidth / 2} 42 ${root.clientWidth - 8} 16`);
+      const width = root.clientWidth;
+      const compact = getComputedStyle(root).getPropertyValue('--hanging-compact').trim() === '1';
+      const sizes = items.map(item => ({ id: item.id, width: item.node.offsetWidth, height: item.node.offsetHeight }));
+      const signature = JSON.stringify({ width, compact, sizes });
+      // Our own height updates must not erase a user's adjusted strings.
+      if (signature === measuredSizes) return;
+      measuredSizes = signature;
+      finish(true); stop();
+      const layout = createHangingLayout(width, sizes, compact);
+      root.parentElement.style.height = layout.height + 'px';
+      svg.setAttribute('viewBox', '0 0 ' + width + ' ' + layout.height);
+      root.querySelector('.hanging-cord').setAttribute('d', 'M 8 16 Q ' + width / 2 + ' 42 ' + (width - 8) + ' 16');
       items.forEach(item => {
+        item.tether = layout.tethers.find(tether => tether.id === item.id);
+        item.restLength = item.tether.length;
+        item.baseTilt = compact ? item.tilt * .6 : item.tilt;
         Object.assign(item.motion, restingMotion());
-        item.node.style.transform = '';
-        const bounds = item.node.getBoundingClientRect();
-        item.home = { x: item.node.offsetLeft + item.node.offsetWidth / 2, y: item.node.offsetTop };
-        item.anchor = { x: root.clientWidth * item.anchorRatio, y: 16 + 52 * item.anchorRatio * (1 - item.anchorRatio) };
-        // Keep a print within the composition while still allowing a satisfying tug.
-        item.bounds = {
-          minX: Math.max(-100, Math.min(0, box.left + 8 - bounds.left)),
-          maxX: Math.min(100, Math.max(0, box.right - 8 - bounds.right)),
-          minY: Math.max(-60, Math.min(0, box.top + 36 - bounds.top)),
-          maxY: Math.min(70, Math.max(0, box.bottom - 20 - bounds.bottom)),
-        };
-        item.pin.setAttribute('cx', item.anchor.x);
-        item.pin.setAttribute('cy', item.anchor.y);
+        item.node.style.left = (item.tether.anchor.x - item.tether.width / 2) + 'px';
+        item.node.style.top = item.tether.top + 'px';
+        item.pin.setAttribute('cx', item.tether.anchor.x);
+        item.pin.setAttribute('cy', item.tether.anchor.y);
         draw(item);
       });
     };
@@ -103,13 +108,13 @@ export default function HangingScrapbook() {
     const observer = new IntersectionObserver(entries => {
       visible = entries[0].isIntersecting;
       if (visible) {
-        if (!preference.matches) items.forEach(item => { item.motion.angle = item.seed; item.motion.vx = item.seed * 2; });
+        if (!preference.matches) items.forEach(item => { item.motion.theta = item.seed; constrainMotion(item.motion, item.tether); });
         schedule();
-      } else { finish(true); stop(); reset(); }
+      } else { finish(true); stop(); settle(); }
     }, { threshold: 0 });
     observer.observe(root);
-    const onVisibility = () => { if (document.hidden) { finish(true); stop(); reset(); } };
-    const onPreference = () => { finish(true); stop(); reset(); };
+    const onVisibility = () => { if (document.hidden) { finish(true); stop(); settle(); } };
+    const onPreference = () => { finish(true); stop(); settle(); };
     const onWindowBlur = () => finish(true);
     document.addEventListener('visibilitychange', onVisibility);
     preference.addEventListener('change', onPreference);
@@ -123,7 +128,7 @@ export default function HangingScrapbook() {
         if (!item || (event.pointerType !== 'mouse' && !event.target.closest('.string-clip'))) return;
         // Capture only after a real drag, so a normal artwork click remains a link.
         active = { item, pointerId: event.pointerId, x: event.clientX, y: event.clientY,
-          startX: item.motion.x, startY: item.motion.y, lastTime: performance.now(), moved: false };
+          start: pendulumPose(item.motion, item.tether), lastTime: performance.now(), moved: false };
       },
       move(event) {
         if (!active || event.pointerId !== active.pointerId) return;
@@ -138,11 +143,10 @@ export default function HangingScrapbook() {
         event.preventDefault();
         const item = active.item, s = item.motion, now = performance.now();
         const elapsed = Math.max(.008, (now - active.lastTime) / 1000);
-        const x = clamp(active.startX + dx, item.bounds.minX, item.bounds.maxX);
-        const y = clamp(active.startY + dy, item.bounds.minY, item.bounds.maxY);
-        s.vx = clamp((x - s.x) / elapsed, -350, 350);
-        s.vy = clamp((y - s.y) / elapsed, -250, 250);
-        s.x = x; s.y = y; s.angle = preference.matches ? 0 : clamp(-dx * .12, -12, 12);
+        const oldAngle = s.theta;
+        moveTether(s, item.tether, { x: active.start.x + dx, y: active.start.y + dy }, root.clientHeight);
+        s.omega = clamp((s.theta - oldAngle) / elapsed, -1.2, 1.2);
+        s.tilt = preference.matches ? 0 : clamp(s.theta * 180 / Math.PI * .65, -10, 10);
         active.lastTime = now;
         schedule();
       },
@@ -162,8 +166,8 @@ export default function HangingScrapbook() {
         const offset = offsets[event.key];
         if (!offset) return;
         event.preventDefault();
-        item.motion.x += offset[0]; item.motion.y += offset[1];
-        constrainMotion(item.motion, item.bounds);
+        const pose = pendulumPose(item.motion, item.tether);
+        moveTether(item.motion, item.tether, { x: pose.x + offset[0], y: pose.y + offset[1] }, root.clientHeight);
         draw(item);
         if (!preference.matches) schedule();
       },
@@ -187,6 +191,6 @@ export default function HangingScrapbook() {
     <figure className="hanging-item portrait-print" data-keepsake="portrait"><Clip id="portrait" /><div className="portrait-ground"><img src={asset('ali-portrait')} alt="Ali Domingo in her UP graduation attire" width="1033" height="1549" fetchPriority="high" draggable="false" /></div><figcaption>hi, that’s me!</figcaption></figure>
     <div className="hanging-item print-two" data-keepsake="paburrito"><Clip id="paburrito" /><a className="art-print" href="#project/paburrito" aria-label="Explore the PaBurrito project"><img src={asset('paburrito-launch')} alt="" width="648" height="810" draggable="false" /><span>ideas, made real.</span></a></div>
     <div className="hanging-item scrapbook-note" data-keepsake="note"><Clip id="note" /><span>A little strategy.<br />A lot of heart.</span><svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m12 2 2.7 6.6L22 12l-7.3 2.7L12 22l-2.7-7.3L2 12l7.3-3.4Z" /></svg></div>
-    <p className="hanging-help" id="hanging-help">Drag a clip. Let it swing.<span className="hanging-sr-only"> Use the arrow keys on a focused clip to tug it. Press Escape to reset the keepsakes. On touch screens, drag the clips to keep page scrolling available.</span></p>
+    <p className="hanging-help" id="hanging-help">Drag a clip. Find its swing.<span className="hanging-sr-only"> Drag up or down to change the string length. Use the arrow keys on a focused clip to move it. Press Escape to reset the keepsakes. On touch screens, drag the clips to keep page scrolling available.</span></p>
   </div>;
 }

@@ -108,17 +108,20 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
 .hero-bottom a { display: flex; align-items: center; gap: 12px; min-height: 44px; }
 .hero-bottom a:hover { text-decoration: underline; }
 .hero-bottom .icon { width: 16px; height: 16px; }
-.hanging-stage { position: absolute; inset: 0; touch-action: pan-y; }
+.hanging-stage { position: absolute; inset: 0; touch-action: pan-y; --hanging-compact: 0; }
 .hanging-strings { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; color: var(--color-ink); }
 .hanging-strings path { stroke: currentColor; stroke-width: 1.2; opacity: .65; vector-effect: non-scaling-stroke; }
 .hanging-strings .hanging-cord { stroke-width: 1.5; opacity: .8; }
 .hanging-strings circle { fill: currentColor; }
-.hanging-item { position: absolute; transform-origin: 50% 0; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.hanging-item { position: absolute; transform-origin: 50% -12px; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
+.hanging-stage .hanging-item { right: auto; bottom: auto; rotate: none; }
+.hanging-stage .portrait-print { width: 44%; }
+.hanging-stage .portrait-ground { height: 300px; }
+.hanging-stage .print-one, .hanging-stage .print-two { width: 26%; }
+.hanging-stage .scrapbook-note { width: min(210px, 76%); }
 .hanging-item img { pointer-events: none; user-select: none; -webkit-user-drag: none; }
 .hanging-item .art-print { position: relative; width: 100%; cursor: grab; transition: none; }
 .hanging-item.print-one, .hanging-item.print-two { z-index: 3; }
-.hanging-item.print-one { top: 48px; }
-.hanging-item.portrait-print { top: 78px; }
 .hanging-item:focus-within { z-index: 7; }
 .hanging-item.is-dragging { z-index: 9; cursor: grabbing; }
 .hanging-item.is-dragging .art-print, .hanging-stage.is-dragging .string-clip { cursor: grabbing; }
@@ -456,9 +459,11 @@ h1, h2, h3, h4 { overflow-wrap: break-word; }
   .hero-actions .text-link { gap: 8px; }
   .hero-footnote { margin-top: 16px; }
   .scrapbook { height: 400px; max-width: 94%; width: 350px; margin-top: 28px; }
+  .hanging-stage { --hanging-compact: 1; }
+  .hanging-stage .portrait-print { width: 64%; }
+  .hanging-stage .portrait-ground { height: 220px; }
+  .hanging-stage .print-one, .hanging-stage .print-two { width: 42%; }
   .portrait-print { top: 36px; width: 60%; left: 22%; padding: 8px 8px 0; }
-  .hanging-item.portrait-print { top: 62px; }
-  .hanging-item.print-one { top: 38px; }
   .portrait-ground { height: 253px; }
   .portrait-print figcaption { font-size: 1.25rem; min-height: 44px; padding-inline: 3px; }
   .print-one { width: 35%; top: 0; left: 1%; rotate: -10deg; }
